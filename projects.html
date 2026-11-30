@@ -178,7 +178,7 @@ modules:
 .active-totals br + small {
 	font-size: .75em;
 }
-.active-totals tbody th {
+.active-totals th[scope="row"] {
 	text-align: start;
 	font-weight: inherit;
 	white-space: nowrap;
@@ -367,9 +367,9 @@ modules:
 		<ul>
 			<li>{{ totals.packages }} {% icon "fab:npm" %}package{% if totals.packages != 1 %}s{% endif %} <em>({{ totals.activePackages }} active)</em> and {{ totals.publishes | renderNumber }} published {% icon "fab:npm" %}version{% if totals.publishes != 1 %}s{% endif %}</li>
 			<li>{{ totals.customElements }} Web Components 🚾</li>
-			<li>{% icon "fas:star" %}{{ totals.stars | renderNumber }} {% icon "fab:github" %}stars</li>
 		</ul>
 	</li>
+	<li>{% icon "fas:star" %}{{ totals.stars | renderNumber }} {% icon "fab:github" %}GitHub stars</li>
 	{% comment %}<li>{% icon "fas:download" %}{{ totals.cdnHits | renderNumber }} CDN downloads <em>(last 12 months on <a href="https://www.jsdelivr.com/">jsDelivr</a>)</em>{% if cdnHitsAggregate.counts.size > minimumSparklineMonths %} {% capture totalsSparkAlt %}Monthly jsDelivr CDN hits sparkline, ranging {{ cdnHitsAggregate.min | renderNumber: "0a" }} to {{ cdnHitsAggregate.max | renderNumber: "0a" }}{% endcapture %}{% include "spark-labeled.html", counts: cdnHitsAggregate.counts, range: cdnHitsAggregate.labels, alt: totalsSparkAlt, imgClass: "totals-spark" %}{% endif %}</li>{% endcomment %}
 </ul>
 
@@ -396,7 +396,14 @@ modules:
 		<tr>
 			<th scope="row">{% icon "fas:lock-open" %}Security audits</th>
 			<td class="numeric open-count">{% if auditsAggregate.counts.size > 1 %}{% capture totalsSparkAlt %}Monthly open security audits sparkline, ranging {{ auditsAggregate.min }} to {{ auditsAggregate.max }}{% endcapture %}{% include "spark-labeled.html", counts: auditsAggregate.counts, range: auditsAggregate.labels, alt: totalsSparkAlt, imgClass: "totals-spark" %}{% else %}{{ totals.audits | renderNumber }}{% endif %}</td>
-			<td class="numeric"></td>
+			<td class="numeric"><small>at least</small> {{ auditsClosed | renderNumber }}</td>
+		</tr>
+	</tbody>
+	<tbody>
+		<tr>
+			<td></td>
+			<th scope="col" class="numeric">Monthly</th>
+			<th scope="col" class="numeric">Total</th>
 		</tr>
 		<tr>
 			<th scope="row">{% icon "fas:download" %}{% icon "fab:npm" %}Downloads<br><small>last 12 months{% if totals.downloadsLastYearSince %}, since {{ totals.downloadsLastYearSince }}{% endif %}</small></th>

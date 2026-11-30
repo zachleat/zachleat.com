@@ -52,6 +52,16 @@ function getAggregateSparkline(series) {
 	};
 }
 
+// A lower bound: drops in the open series count as closed, but anything opened and closed between snapshots goes unseen.
+function getClosedFromOpenSeries(series) {
+	let counts = getKnownPoints(series);
+	let closed = 0;
+	for(let index = 1; index < counts.length; index++) {
+		closed += Math.max(counts[index - 1] - counts[index], 0);
+	}
+	return closed;
+}
+
 const NPM_DOWNLOADS_START = "2015-01-10";
 
 function getTotals(report, cdnHitsTotalByPackage) {
@@ -217,6 +227,7 @@ export default {
 		downloadsAggregate: ({ reportData }) => getAggregateSparkline(reportData.sparklineAggregates.monthlyDownloads),
 		cdnHitsAggregate: ({ reportData }) => getAggregateSparkline(reportData.sparklineAggregates.monthlyCdnHits),
 		auditsAggregate: ({ reportData }) => getAggregateSparkline(reportData.sparklineAggregates.monthlyOpenVulnerabilities),
+		auditsClosed: ({ reportData }) => getClosedFromOpenSeries(reportData.sparklineAggregates.monthlyOpenVulnerabilities),
 		openIssuesAggregate: ({ reportData }) => getAggregateSparkline(reportData.sparklineAggregates.monthlyOpenIssues),
 		openPRsAggregate: ({ reportData }) => getAggregateSparkline(reportData.sparklineAggregates.monthlyOpenPRs),
 		releasesByYear: ({ reportData }) => getReleasesByYear(reportData.sparklineAggregates.monthlyReleases),
