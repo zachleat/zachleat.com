@@ -58,3 +58,35 @@
 .callout p + p {
 	margin-top: .75em;
 }
+/* Notebook paper: rules start at the top padding edge, and padding under one line height keeps them off the borders */
+.callout-notebook {
+	--callout-hue: #8e8cd8;
+	--notebook-line: light-dark(color-mix(in oklab, #8e8cd8 30%, var(--z-color-bg)), color-mix(in oklab, #b4b2f0 65%, var(--z-color-bg)));
+	--notebook-margin: color-mix(in oklab, #e8826b 45%, var(--z-color-bg));
+	--notebook-pad: 1.4em;
+	padding: var(--notebook-pad) 1.5em var(--notebook-pad) 4em;
+	border: 1px solid color-mix(in oklab, var(--z-color-text-secondary) 20%, var(--z-color-bg));
+	background-color: color-mix(in oklab, #f3ead2 18%, var(--z-color-bg));
+	background-image:
+		linear-gradient(to right, transparent 2.25em, var(--notebook-margin) 2.25em calc(2.25em + 1px), transparent calc(2.25em + 1px) 2.5em, var(--notebook-margin) 2.5em calc(2.5em + 1px), transparent calc(2.5em + 1px)),
+		linear-gradient(to bottom, var(--notebook-line) 1px, transparent 1px);
+	background-size: 100% 100%, 100% 1.6em;
+	background-repeat: no-repeat, repeat-y;
+	background-position: 0 0, 0 var(--notebook-pad);
+	background-clip: padding-box;
+}
+.callout-notebook:has(> .z-icon) {
+	padding-inline-start: 5.5em;
+}
+.callout-notebook > .z-icon {
+	top: calc(var(--notebook-pad) + .175em);
+	left: 3.25em;
+}
+.callout-notebook h3,
+.callout-notebook .callout-hed {
+	margin: 0;
+	line-height: calc(1.6 / .8125);
+}
+.callout-notebook p + p {
+	margin-top: 1.6em;
+}

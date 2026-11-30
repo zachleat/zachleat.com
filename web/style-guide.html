@@ -486,43 +486,7 @@ tocSelector: "main :is(h2)"
 	<span class="caption"><strong>Supported</strong> in Safari (Mobile and Desktop) and <strong>Not Supported</strong> in Chrome, Firefox (as of 54)</span>
 </div>
 
-<h2 id="other">Other components</h2>
-
-<h3>Health rating</h3>
-
-<script src="/static/health-score.js"></script>
-<p>
-	<health-score score="1"></health-score>
-	<health-score score=".9"></health-score>
-	<health-score score=".8"></health-score>
-	<health-score score=".7"></health-score>
-	<health-score score=".6"></health-score>
-	<health-score score=".5"></health-score>
-	<health-score score=".4"></health-score>
-	<health-score score=".3"></health-score>
-	<health-score score=".2"></health-score>
-	<health-score score=".1"></health-score>
-	<health-score score="0"></health-score>
-</p>
-
-<h3>Table of Contents</h3>
-<p>Add <code>tocSidebar: true</code> to front matter (on by default for blog posts) to show a sticky table of contents in the sidebar. Use <code>tocSelector</code> to change which headings are included.</p>
-
-<h3>Printed Page</h3>
-
-<div class="card card--demo">
-<div class="printed-page">
-	<img src="/web/img/posts/whmeetup/seal.svg" onerror="this.src='/web/img/posts/whmeetup/seal.png'; this.onerror=null;" alt="The White House Official Seal">
-<blockquote>
-On April 17, we’re hosting community organizers, …
-
-Megan
-U.S. Chief Technology Officer and Assistant to the President
-</blockquote>
-	</div>
-</div>
-
-<h3 id="callout">Callout</h3>
+<h2 id="callout">Callout</h2>
 <p>Add a level class and a leading Font Awesome icon. The heading and icon are optional.</p>
 
 <div class="card" data-demo-label="Note (default)">
@@ -602,6 +566,17 @@ U.S. Chief Technology Officer and Assistant to the President
 {% endraw %}{% endhighlight %}
 </div>
 
+<div class="card" data-demo-label="Notebook">
+	<div class="callout callout-notebook">
+		<p>Users can connect similar ideas in multiple overlapping hierarchies, remix them without overwriting the original context, and selectively share parts of the graph with others to collaborate on specific sub-questions.</p>
+	</div>
+{% highlight "html" %}
+<div class="callout callout-notebook">
+	<p>…</p>
+</div>
+{% endhighlight %}
+</div>
+
 <div class="card" data-demo-label="No Icon or Heading">
 	<div class="callout callout-update">
 		<p>Video versions of this talk are available at <a href="/web/smashingconf/2023/video/">SmashingConf Freiburg (2023)</a> and <a href="/web/jsheroes/">JSHeroes (2023)</a>.</p>
@@ -611,6 +586,42 @@ U.S. Chief Technology Officer and Assistant to the President
 	<p>…</p>
 </div>
 {% endhighlight %}
+</div>
+
+<h2 id="other">Other components</h2>
+
+<h3>Health rating</h3>
+
+<script src="/static/health-score.js"></script>
+<p>
+	<health-score score="1"></health-score>
+	<health-score score=".9"></health-score>
+	<health-score score=".8"></health-score>
+	<health-score score=".7"></health-score>
+	<health-score score=".6"></health-score>
+	<health-score score=".5"></health-score>
+	<health-score score=".4"></health-score>
+	<health-score score=".3"></health-score>
+	<health-score score=".2"></health-score>
+	<health-score score=".1"></health-score>
+	<health-score score="0"></health-score>
+</p>
+
+<h3>Table of Contents</h3>
+<p>Add <code>tocSidebar: true</code> to front matter (on by default for blog posts) to show a sticky table of contents in the sidebar. Use <code>tocSelector</code> to change which headings are included.</p>
+
+<h3>Printed Page</h3>
+
+<div class="card card--demo">
+<div class="printed-page">
+	<img src="/web/img/posts/whmeetup/seal.svg" onerror="this.src='/web/img/posts/whmeetup/seal.png'; this.onerror=null;" alt="The White House Official Seal">
+<blockquote>
+On April 17, we’re hosting community organizers, …
+
+Megan
+U.S. Chief Technology Officer and Assistant to the President
+</blockquote>
+	</div>
 </div>
 
 <h3>Relative Time Difference</h3>
