@@ -11,18 +11,21 @@ const ONE_DAY = 24*60*60*1000;
 const DEFAULT_CACHEBUSTER = "_20260908";
 const CACHE_DURATION = process.env.ELEVENTY_RUN_MODE === "serve" ? "30d" : "1d";
 
-// Same geometry as sparkline-svg, but against a caller's ceiling instead of the series' own max.
-function getFixedDomainPath(values, domainMax, width, height) {
+// Same geometry as sparkline-svg, but stretched over at least `minRange` so small wiggles stay small.
+function getMinRangePath(values, minRange, width, height) {
 	let round = number => Math.round(number * 100) / 100;
-	let getY = value => round(height - Math.min(Number(value) / domainMax, 1) * height);
+	let numbers = values.map(Number);
+	let min = Math.min(...numbers);
+	let range = Math.max(Math.max(...numbers) - min, minRange);
+	let getY = value => round(height - (value - min) / range * height);
 
 	// one point has no run to divide by, so hold it flat across the full width
-	if(values.length === 1) {
-		return `M 0,${getY(values[0])} L ${width},${getY(values[0])}`;
+	if(numbers.length === 1) {
+		return `M 0,${getY(numbers[0])} L ${width},${getY(numbers[0])}`;
 	}
 
-	let lastIndex = values.length - 1;
-	let points = values.map((value, index) => `${round(index / lastIndex * width)},${getY(value)}`);
+	let lastIndex = numbers.length - 1;
+	let points = numbers.map((value, index) => `${round(index / lastIndex * width)},${getY(value)}`);
 
 	return `M ${points.join(" L ")}`;
 }
@@ -245,7 +248,7 @@ export default function(eleventyConfig) {
 		return getScreenshotUrlFromPath(`/opengraph/?page=${encodeURIComponent(url)}`, undefined, cacheBustOverride);
 	});
 
-	eleventyConfig.addShortcode("sparklineDataUri", function sparkline(values, width, height, color, strokeWidth = 1, domainMax) {
+	eleventyConfig.addShortcode("sparklineDataUri", function sparkline(values, width, height, color, strokeWidth = 1, minRange = 0) {
 		if(typeof values === "string") {
 			values = values.split(",");
 		}
@@ -265,12 +268,11 @@ export default function(eleventyConfig) {
 		let inset = strokeWidth / 2;
 		let svg = line.outerHTML
 			.replace(`viewBox="0 0 ${width} ${height}"`, `viewBox="${-inset} ${-inset} ${width + strokeWidth} ${height + strokeWidth}"`)
-			// round joins/caps keep miter spikes from poking outside of the inset
-			.replace(/<path\b/g, `$& stroke-linecap="round" stroke-linejoin="round"`);
+			// round joins/caps keep miter spikes inside the inset, and a non-scaling stroke stays even when the SVG stretches
+			.replace(/<path\b/g, `$& stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"`);
 
-		// a shared ceiling instead of each series' own max, so a column compares row to row
-		if(domainMax > 0 && values.length > 0) {
-			svg = svg.replace(/ d="[^"]*"/, ` d="${getFixedDomainPath(values, domainMax, width, height)}"`);
+		if(minRange > 0 && values.length > 0) {
+			svg = svg.replace(/ d="[^"]*"/, ` d="${getMinRangePath(values, minRange, width, height)}"`);
 		}
 
 		return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;

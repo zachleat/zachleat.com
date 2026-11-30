@@ -1,3 +1,5 @@
+import { getSparkLabels } from "./_11ty/util.js";
+
 function formatMonth(ym) {
 	if(!ym) {
 		return "";
@@ -7,18 +9,50 @@ function formatMonth(ym) {
 	return new Date(Date.UTC(year, month - 1)).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
+// Months from a series' `YYYY-MM` start to another `YYYY-MM`.
+function getMonthIndex(start, ym) {
+	let [startYear, startMonth] = start.split("-").map(Number);
+	let [year, month] = ym.split("-").map(Number);
+	return (year - startYear) * 12 + month - startMonth;
+}
+
+// The monthly snapshots plus any low or high seen between them, each placed just before its month’s snapshot
+// (which overwrote it). A month holding both puts the high first, since their order isn’t recorded.
+function getKnownPoints(series) {
+	let counts = series?.counts || [];
+	let extras = [
+		{ value: series?.high, month: series?.highMonth },
+		{ value: series?.low, month: series?.lowMonth },
+	].filter(({ value, month }) => value !== undefined && month && series.start);
+
+	let points = [];
+	for(let index = 0; index < counts.length; index++) {
+		for(let { value, month } of extras) {
+			if(getMonthIndex(series.start, month) === index && value !== counts[index]) {
+				points.push(value);
+			}
+		}
+		points.push(counts[index]);
+	}
+
+	return points;
+}
+
 // Open counts carry the lowest/highest ever seen, which a monthly series loses when a month’s snapshot is overwritten.
 function getAggregateSparkline(series) {
-	let counts = series?.counts || [];
+	let counts = getKnownPoints(series);
+	let min = series?.low ?? (counts.length ? Math.min(...counts) : 0);
+	let max = series?.high ?? (counts.length ? Math.max(...counts) : 0);
 
 	return {
 		counts,
-		min: series?.low ?? (counts.length ? Math.min(...counts) : 0),
-		max: series?.high ?? (counts.length ? Math.max(...counts) : 0),
-		minMonth: formatMonth(series?.lowMonth),
-		maxMonth: formatMonth(series?.highMonth),
+		min,
+		max,
+		labels: getSparkLabels(counts),
 	};
 }
+
+const NPM_DOWNLOADS_START = "2015-01-10";
 
 function getTotals(report, cdnHitsTotalByPackage) {
 	let totalCounts = {
@@ -38,12 +72,16 @@ function getTotals(report, cdnHitsTotalByPackage) {
 		activePackages: 0,
 	};
 
+	let earliestDownloads;
 	let reposSeen = new Set();
 	for(let pkg of report.projects) {
 		totalCounts.githubArchived += pkg.isArchived ? 1 : 0;
 		totalCounts.npmDeprecated += pkg.npmDeprecated ? 1 : 0;
 		totalCounts.publishes += pkg.publishCount || 0;
 		totalCounts.downloads += pkg.downloadsAllTime || 0;
+		if(pkg.downloadsAllTime > 0 && pkg.firstPublish && (!earliestDownloads || pkg.firstPublish < earliestDownloads)) {
+			earliestDownloads = pkg.firstPublish;
+		}
 		totalCounts.downloadsLastYear += pkg.downloads || 0;
 		// jsDelivr hits are keyed by package name in the sparklines data, same as downloads—so
 		// this sums the same way `downloads` does, one npm package at a time, workspaces included.
@@ -86,6 +124,18 @@ function getTotals(report, cdnHitsTotalByPackage) {
 
 		totalCounts.issues.closed += repo.closedIssues || 0;
 		totalCounts.stars += repo.stars || 0;
+	}
+
+	// npm’s download counts only reach back to this date, whatever the first publish
+	if(earliestDownloads) {
+		totalCounts.downloadsSince = formatMonth((earliestDownloads < NPM_DOWNLOADS_START ? NPM_DOWNLOADS_START : earliestDownloads).slice(0, 7));
+	}
+
+	// npm’s last-year window is the year before the report was generated
+	if(report.generatedAt) {
+		let yearAgo = new Date(report.generatedAt);
+		yearAgo.setUTCFullYear(yearAgo.getUTCFullYear() - 1);
+		totalCounts.downloadsLastYearSince = formatMonth(yearAgo.toISOString().slice(0, 7));
 	}
 
 	return totalCounts;

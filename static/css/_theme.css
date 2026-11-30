@@ -1914,30 +1914,41 @@ a[href].tag-inline:not(.tag-borderless),
 	.spark {
 		display: flex;
 		gap: .15em;
-		margin-block-start: .25em;
 		/* not `stretch`: an img is a flex item like any other, and stretching one that carries
-		   an aspect ratio from its width/height attributes scales it up. The labels each
-		   override this to sit at the end of the axis they mark. */
+		   an aspect ratio from its width/height attributes scales it up. */
 		align-items: center;
 		/* shrink to the sparkline so the labels have its edges to align to */
 		width: fit-content;
 	}
-	.popularity .spark {
+	/* the table's popularity column stretches its sparklines to the column width the numbers set */
+	td.popularity .spark {
+		width: auto;
+		min-width: 90px;
+		max-width: 120px;
 		/* a right-aligned column, so it rides over with its numbers */
 		margin-inline-start: auto;
+		/* the sparkline adds nothing to the column's width, so it fills whatever the numbers set */
+		contain: inline-size;
 	}
-	/* the narrowest of the three, and its labels take no --min/--max modifier: on a shared
-	   ceiling the line rarely reaches the top, so an edge-pinned label would point at nothing */
+	td.popularity .spark .spark-img {
+		width: 100%;
+	}
+	/* stretches to the column width the score pill sets, like the popularity column */
 	.neglect-spark {
-		margin-inline-start: auto;
+		width: auto;
+		min-width: 60px;
+		contain: inline-size;
 		/* match the pill's trailing margin, so their right edges line up */
 		margin-inline-end: .25em;
 	}
 	.neglect-spark .spark-img {
-		width: 36px;
+		width: 100%;
 		height: 12px;
 	}
-	/* ended where it started: still shown, but not at the weight of a row that moved */
+	.neglect-spark {
+		--spark-height: 12px;
+	}
+	/* never moved: still shown, but not at the weight of a row that did */
 	.neglect-spark--unchanged {
 		opacity: .4;
 	}
@@ -1972,11 +1983,11 @@ a[href].tag-inline:not(.tag-borderless),
 		color: var(--z-color-text-secondary);
 		font-variant-numeric: tabular-nums;
 	}
-	.spark-axis--min {
-		align-self: end;
+	.spark-end {
+		font-size: .8em;
 	}
-	.spark-axis--max {
-		align-self: start;
+	:is(.spark-point-min, .spark-point-max) {
+		font-size: .55em;
 	}
 	/* lines up with the metadata row below it, clear of the icon that leads the name */
 	.description {
@@ -2877,6 +2888,59 @@ select[data-filter-key]:focus-visible {
 	max-width: 21.73913043478em; /* 500px /23 */
 	border-radius: 0.3913043478261em; /* 9px /23 */
 	background-color: #999;
+}
+
+/* Sparkline with its low and high labeled over the bottom and top of the graph, at the points they mark */
+.spark-points {
+	position: relative;
+	/* not inline-block, whose line box would make it taller than the graph the labels align to */
+	display: inline-flex;
+	vertical-align: middle;
+	/* room for a label (.6153846153846em) and its 1px gap on each side, so neither collides with nearby text */
+	margin-block: calc(.6153846153846em + 6px);
+}
+.spark-labeled {
+	display: inline-flex;
+	align-items: center;
+	gap: .15em;
+	vertical-align: middle;
+}
+/* the graph takes what the start and end labels leave */
+.spark-labeled .spark-points {
+	flex: 1;
+	min-width: 0;
+}
+/* centered on the graph, then moved level with its point */
+.spark-end {
+	translate: 0 calc((.5 - var(--y)) * var(--spark-height, 16px));
+}
+.spark-end,
+.spark-point-min,
+.spark-point-max {
+	font-size: .6153846153846em;
+	line-height: 1;
+	font-weight: 400;
+	font-style: normal;
+	color: var(--z-color-text-secondary);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.spark-point-min,
+.spark-point-max {
+	position: absolute;
+	/* shifting by the same fraction keeps an end label inside the line's edges */
+	inset-inline-start: calc(var(--x) * 100%);
+	translate: calc(var(--x) * -100%) 0;
+}
+.spark-point-max {
+	--x: var(--spark-max-x);
+	/* just clear of its point, which is the graph's top edge unless a minimum scale leaves headroom */
+	inset-block-end: calc(var(--spark-max-y, 1) * 100% + 1px);
+}
+.spark-point-min {
+	--x: var(--spark-min-x);
+	/* just clear of its point, which is the graph's bottom edge only when the line reaches 0 */
+	inset-block-start: calc((1 - var(--spark-min-y, 0)) * 100% + 1px);
 }
 
 /* Sparkline */

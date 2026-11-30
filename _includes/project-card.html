@@ -26,20 +26,58 @@ worth showing on its own—so plenty of projects still leave the Popularity sect
 {%- capture neglectFragment %}
 {%- comment %} a score under 1% is a rounding artifact away from perfect, so it keeps the seedling {% endcomment -%}
 {%- if not project.isArchived %}<strong class="neglect{% if project.score < 1 %} neglect--seedling{% endif %}">{{ project.score | significantDigits: 2 }}%{% if project.score < 1 %}{% icon "fas:seedling" %}{% else %}{% icon "fas:skull" %}{% endif %}</strong>
-{%- comment %} weekly score history (daily until the service ships it), on a shared ceiling so height compares row to row {% endcomment -%}
+{%- comment %} weekly score history (daily until the service ships it) {% endcomment -%}
 {%- assign neglectHistory = project.scoreHistoryWeekly | default: project.scoreHistory %}
 {%- if cardAsRow and neglectHistory.size > 0 %}
-{%- comment %} first and last score, not low and high—the line is about direction {% endcomment -%}
-{%- assign neglectStartLabel = neglectHistory | first | round %}
-{%- assign neglectEndLabel = neglectHistory | last | round %}
+{%- comment %} low and high score; Liquid has no numeric min/max, so sort {% endcomment -%}
+{%- assign neglectSorted = neglectHistory | sort %}
+{%- assign neglectMin = neglectSorted | first %}
+{%- assign neglectMax = neglectSorted | last %}
+{%- assign neglectMinLabel = neglectMin | round %}
+{%- assign neglectMaxLabel = neglectMax | round %}
+{%- comment %} each label sits over its first point, as a 0–1 fraction of the line's width {% endcomment -%}
+{%- assign neglectLastIndex = neglectHistory.size | minus: 1 %}
+{%- assign neglectMinIndex = "" %}
+{%- assign neglectMaxIndex = "" %}
+{%- for score in neglectHistory %}
+{%- if neglectMinIndex == "" and score == neglectMin %}{% assign neglectMinIndex = forloop.index0 %}{% endif %}
+{%- if neglectMaxIndex == "" and score == neglectMax %}{% assign neglectMaxIndex = forloop.index0 %}{% endif %}
+{%- endfor %}
+{%- if neglectLastIndex > 0 %}
+{%- assign neglectMinX = neglectMinIndex | times: 1.0 | divided_by: neglectLastIndex | round: 3 %}
+{%- assign neglectMaxX = neglectMaxIndex | times: 1.0 | divided_by: neglectLastIndex | round: 3 %}
+{%- else %}
+{%- assign neglectMinX = 0.5 %}
+{%- assign neglectMaxX = 0.5 %}
+{%- endif %}
+{%- assign neglectStart = neglectHistory | first %}
+{%- assign neglectEnd = neglectHistory | last %}
+{%- assign neglectStartLabel = neglectStart | round %}
+{%- assign neglectEndLabel = neglectEnd | round %}
+{%- comment %} the start and end labels sit level with their points, as a 0–1 fraction of the graph's height
+from the bottom; the graph spans at least 10 points, so small wiggles stay small {% endcomment -%}
+{%- assign neglectMinScale = 10 %}
+{%- assign neglectRange = neglectMax | minus: neglectMin %}
+{%- if neglectRange < neglectMinScale %}{% assign neglectRange = neglectMinScale %}{% endif %}
+{%- assign neglectStartY = neglectStart | minus: neglectMin | divided_by: neglectRange | round: 3 %}
+{%- assign neglectEndY = neglectEnd | minus: neglectMin | divided_by: neglectRange | round: 3 %}
+{%- assign neglectMaxY = neglectMax | minus: neglectMin | divided_by: neglectRange | round: 3 %}
+{%- comment %} a low or high the start or end label already shows isn’t repeated {% endcomment -%}
+{%- assign showNeglectMin = true %}
+{%- if neglectMinLabel == neglectStartLabel or neglectMinLabel == neglectEndLabel %}{% assign showNeglectMin = false %}{% endif %}
+{%- assign showNeglectMax = true %}
+{%- if neglectMaxLabel == neglectStartLabel or neglectMaxLabel == neglectEndLabel %}{% assign showNeglectMax = false %}{% endif %}
 {%- assign neglectSparkClass = "" %}
-{%- comment %} no net change, so it recedes behind the rows that moved {% endcomment -%}
-{%- if neglectStartLabel == neglectEndLabel %}{% assign neglectSparkClass = " neglect-spark--unchanged" %}{% endif %}
+{%- comment %} a flat line recedes behind the rows that moved {% endcomment -%}
+{%- if neglectMinLabel == neglectMaxLabel %}{% assign neglectSparkClass = " neglect-spark--unchanged" %}{% endif %}
 {%- comment %} the only place the scores are exact, the labels being rounded {% endcomment -%}
-{%- capture neglectSparkAlt %}Neglect score history sparkline for {{ project.packageName | default: project.nameWithOwner }}, starting at {{ neglectHistory | first | significantDigits: 2 }}% and ending at {{ neglectHistory | last | significantDigits: 2 }}% on a {{ reportData.neglectScoreMax }}% scale{% endcapture -%}
-<span class="spark neglect-spark{{ neglectSparkClass }}"><span class="spark-axis" aria-hidden="true">{{ neglectStartLabel }}</span>
-	<img src="{% sparklineDataUri neglectHistory, 36, 12, '#aaa', 1, reportData.neglectScoreMax %}" width="36" height="12" alt="{{ neglectSparkAlt }}" loading="lazy" decoding="async" class="spark-img" eleventy:ignore>
-	<span class="spark-axis" aria-hidden="true">{{ neglectEndLabel }}</span></span>
+{%- capture neglectSparkAlt %}Neglect score history sparkline for {{ project.packageName | default: project.nameWithOwner }}, ranging {{ neglectMin | significantDigits: 2 }}% to {{ neglectMax | significantDigits: 2 }}%{% endcapture -%}
+<span class="spark spark-labeled neglect-spark{{ neglectSparkClass }}"><span class="spark-axis spark-end" style="--y: {{ neglectStartY }}" aria-hidden="true">{{ neglectStartLabel }}</span>
+	<span class="spark-points" style="--spark-min-x: {{ neglectMinX }}; --spark-max-x: {{ neglectMaxX }}; --spark-max-y: {{ neglectMaxY }}">
+		{%- if showNeglectMax %}<span class="spark-axis spark-point-max" aria-hidden="true">{{ neglectMaxLabel }}</span>{% endif %}
+		<img src="{% sparklineDataUri neglectHistory, 36, 12, '#aaa', 1, neglectMinScale %}" width="36" height="12" alt="{{ neglectSparkAlt }}" loading="lazy" decoding="async" class="spark-img" eleventy:ignore>
+		{%- if showNeglectMin %}<span class="spark-axis spark-point-min" aria-hidden="true">{{ neglectMinLabel }}</span>{% endif %}</span>
+	<span class="spark-axis spark-end" style="--y: {{ neglectEndY }}" aria-hidden="true">{{ neglectEndLabel }}</span></span>
 {%- endif %}
 {%- endif %}
 {%- endcapture %}
@@ -114,9 +152,7 @@ points to read as a trend, so it shows the count alone {% endcomment -%}
 {%- if project.downloadsAllTime > minimumDownloads and downloadsByMonth.counts.size > minimumSparklineMonths %}
 {%- capture sparkAlt %}Monthly downloads sparkline for {{ project.packageName }}, ranging {{ downloadsRange.min | renderNumber: "0a" }} to {{ downloadsRange.max | renderNumber: "0a" }}{% endcapture -%}
 {%- comment %} the alt text carries the same range, so the visible labels are decoration {% endcomment -%}
-<span class="spark"><span class="spark-axis spark-axis--min" aria-hidden="true">{{ downloadsRange.min | renderNumber: "0a" }}</span>
-	<img src="{% sparklineDataUri downloadsByMonth.counts, 64, 16, '#aaa', 1 %}" width="64" height="16" alt="{{ sparkAlt }}" loading="lazy" decoding="async" class="spark-img" eleventy:ignore>
-	<span class="spark-axis spark-axis--max" aria-hidden="true">{{ downloadsRange.max | renderNumber: "0a" }}</span></span>
+{%- include "spark-labeled.html", counts: downloadsByMonth.counts, range: downloadsRange, alt: sparkAlt %}
 {%- endif %}
 {%- comment %} jsDelivr CDN hits: a `<script src>` load count, not an install—a
 different signal npm downloads can’t see, gated at its own, much smaller scale {% endcomment -%}
@@ -125,9 +161,7 @@ different signal npm downloads can’t see, gated at its own, much smaller scale
 {%- if cdnHitsTotal > minimumCdnHits %}<span class="cdn-hits"><small>{% icon "fas:download" %}</small><small class="source-pill">cdn (12mo)</small>{{ cdnHitsTotal | renderNumber: "0a" }}</span>{% endif %}
 {%- if cdnHitsTotal > minimumCdnHits and cdnHitsByMonth.counts.size > minimumSparklineMonths %}
 {%- capture cdnSparkAlt %}Monthly jsDelivr CDN hits sparkline for {{ project.packageName }}, ranging {{ cdnHitsRange.min | renderNumber: "0a" }} to {{ cdnHitsRange.max | renderNumber: "0a" }}{% endcapture -%}
-<span class="spark"><span class="spark-axis spark-axis--min" aria-hidden="true">{{ cdnHitsRange.min | renderNumber: "0a" }}</span>
-	<img src="{% sparklineDataUri cdnHitsByMonth.counts, 64, 16, '#aaa', 1 %}" width="64" height="16" alt="{{ cdnSparkAlt }}" loading="lazy" decoding="async" class="spark-img" eleventy:ignore>
-	<span class="spark-axis spark-axis--max" aria-hidden="true">{{ cdnHitsRange.max | renderNumber: "0a" }}</span></span>
+{%- include "spark-labeled.html", counts: cdnHitsByMonth.counts, range: cdnHitsRange, alt: cdnSparkAlt %}
 {%- endif %}
 {%- endcapture %}
 

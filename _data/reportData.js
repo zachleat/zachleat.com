@@ -1,4 +1,5 @@
 import EleventyFetch from "@11ty/eleventy-fetch";
+import { getSparkLabels } from "../_11ty/util.js";
 
 // https://github.com/zachleat/is-this-still-being-maintained, the source for every Neglect score,
 // popularity sparkline, and release history on the site. Global data (rather than a `_11ty/`
@@ -17,14 +18,7 @@ function fetchJson(path) {
 // Liquid has no numeric min/max, hence deriving it here.
 function getRangesBySeries(packages, seriesName) {
 	return Object.fromEntries(
-		Object.entries(packages).map(([packageName, entry]) => {
-			let counts = entry[seriesName]?.counts || [];
-
-			return [packageName, counts.length ? {
-				min: Math.min(...counts),
-				max: Math.max(...counts),
-			} : null];
-		})
+		Object.entries(packages).map(([packageName, entry]) => [packageName, getSparkLabels(entry[seriesName]?.counts)])
 	);
 }
 
@@ -38,17 +32,6 @@ function getCdnHitsTotals(packages) {
 			return [packageName, counts.reduce((sum, count) => sum + count, 0)];
 		})
 	);
-}
-
-// The shared ceiling every Neglect sparkline is drawn against, rounded up so it rarely shifts.
-const NEGLECT_DOMAIN_STEP = 5;
-const NEGLECT_DOMAIN_MIN = 10;
-
-function getNeglectScoreMax(projects) {
-	let scores = projects.flatMap(pkg => pkg.scoreHistoryWeekly || pkg.scoreHistory || []);
-	let max = scores.length ? Math.max(...scores) : 0;
-
-	return Math.max(Math.ceil(max / NEGLECT_DOMAIN_STEP) * NEGLECT_DOMAIN_STEP, NEGLECT_DOMAIN_MIN);
 }
 
 // The report has one row per package, so a repo can hold several. Neither name identifies a row on
@@ -139,7 +122,6 @@ export default async function() {
 			packages,
 			byProject: getProjectsByRepo(report.projects),
 			...getRowsByPackage(packages),
-			neglectScoreMax: getNeglectScoreMax(report.projects),
 			sparklinesByPackage: sparklinesJson.packages,
 			downloadsRangeByPackage: getRangesBySeries(sparklinesJson.packages, "monthlyDownloads"),
 			cdnHitsRangeByPackage: getRangesBySeries(sparklinesJson.packages, "monthlyCdnHits"),
@@ -159,7 +141,6 @@ export default async function() {
 			byProject: {},
 			rowIdByPackage: {},
 			rankByPackage: {},
-			neglectScoreMax: NEGLECT_DOMAIN_MIN,
 			sparklinesByPackage: {},
 			downloadsRangeByPackage: {},
 			cdnHitsRangeByPackage: {},

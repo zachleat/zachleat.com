@@ -183,12 +183,23 @@ modules:
 	font-weight: inherit;
 	white-space: nowrap;
 }
-.totals-spark-start {
-	vertical-align: top;
+.active-totals .spark-end:first-child {
+	font-size: .75em;
+}
+.active-totals :is(.spark-point-min, .spark-point-max) {
+	font-size: .55em;
+}
+/* the end label is the latest value, so it reads at full size */
+.active-totals .open-count .spark-end:last-child {
+	font-size: 1em;
+	color: inherit;
+	/* a fixed width, so the right-aligned cells line their graphs up */
+	width: 4ch;
+	text-align: start;
 }
 .totals-spark {
 	display: inline-block;
-	width: 64px;
+	width: 96px;
 	/* The reset's percentage max-width lets table cells size as if the image had no width. */
 	max-width: none;
 	height: 16px;
@@ -356,12 +367,10 @@ modules:
 		<ul>
 			<li>{{ totals.packages }} {% icon "fab:npm" %}package{% if totals.packages != 1 %}s{% endif %} <em>({{ totals.activePackages }} active)</em> and {{ totals.publishes | renderNumber }} published {% icon "fab:npm" %}version{% if totals.publishes != 1 %}s{% endif %}</li>
 			<li>{{ totals.customElements }} Web Components 🚾</li>
+			<li>{% icon "fas:star" %}{{ totals.stars | renderNumber }} {% icon "fab:github" %}stars</li>
 		</ul>
 	</li>
-	<li>{% icon "fas:download" %}{{ totals.downloads | renderNumber }} {% icon "fab:npm" %}downloads <em>(all time)</em></li>
-	<li>{% icon "fas:download" %}{{ totals.downloadsLastYear | renderNumber }} {% icon "fab:npm" %}downloads <em>(last 12 months)</em>{% if downloadsAggregate.counts.size > minimumSparklineMonths %} <img src="{% sparklineDataUri downloadsAggregate.counts, 64, 16, '#aaa', 1 %}" width="64" height="16" alt="Monthly npm downloads sparkline, ranging {{ downloadsAggregate.min | renderNumber: "0a" }} to {{ downloadsAggregate.max | renderNumber: "0a" }}" decoding="async" class="totals-spark" eleventy:ignore>{% endif %}</li>
-	<li>{% icon "fas:download" %}{{ totals.cdnHits | renderNumber }} CDN downloads <em>(last 12 months on <a href="https://www.jsdelivr.com/">jsDelivr</a>)</em>{% if cdnHitsAggregate.counts.size > minimumSparklineMonths %} <img src="{% sparklineDataUri cdnHitsAggregate.counts, 64, 16, '#aaa', 1 %}" width="64" height="16" alt="Monthly jsDelivr CDN hits sparkline, ranging {{ cdnHitsAggregate.min | renderNumber: "0a" }} to {{ cdnHitsAggregate.max | renderNumber: "0a" }}" decoding="async" class="totals-spark" eleventy:ignore>{% endif %}</li>
-	<li>{% icon "fas:star" %}{{ totals.stars | renderNumber }} {% icon "fab:github" %}stars</li>
+	{% comment %}<li>{% icon "fas:download" %}{{ totals.cdnHits | renderNumber }} CDN downloads <em>(last 12 months on <a href="https://www.jsdelivr.com/">jsDelivr</a>)</em>{% if cdnHitsAggregate.counts.size > minimumSparklineMonths %} {% capture totalsSparkAlt %}Monthly jsDelivr CDN hits sparkline, ranging {{ cdnHitsAggregate.min | renderNumber: "0a" }} to {{ cdnHitsAggregate.max | renderNumber: "0a" }}{% endcapture %}{% include "spark-labeled.html", counts: cdnHitsAggregate.counts, range: cdnHitsAggregate.labels, alt: totalsSparkAlt, imgClass: "totals-spark" %}{% endif %}</li>{% endcomment %}
 </ul>
 
 <div class="table-scroll">
@@ -370,32 +379,34 @@ modules:
 		<tr>
 			<th></th>
 			<th class="numeric">Open</th>
-			<th class="numeric">Low</th>
-			<th class="numeric">High</th>
 			<th class="numeric">Closed</th>
 		</tr>
 	</thead>
 	<tbody>
 		<tr>
 			<th scope="row">{% icon "fas:bug" %}{% icon "fab:github" %}Issues</th>
-			<td class="numeric">{% if openIssuesAggregate.counts.size > 1 %}<small class="totals-spark-start">{{ openIssuesAggregate.counts.first | renderNumber }}</small> <img src="{% sparklineDataUri openIssuesAggregate.counts, 64, 16, '#aaa', 1 %}" width="64" height="16" alt="Monthly open issues sparkline, ranging {{ openIssuesAggregate.min }} to {{ openIssuesAggregate.max }}" decoding="async" class="totals-spark" eleventy:ignore>{% endif %} {{ totals.issues.open | renderNumber }}</td>
-			<td class="numeric">{% if openIssuesAggregate.counts.size > 1 %}{{ openIssuesAggregate.min | renderNumber }}{% if openIssuesAggregate.minMonth %}<br><small>{{ openIssuesAggregate.minMonth }}</small>{% endif %}{% endif %}</td>
-			<td class="numeric">{% if openIssuesAggregate.counts.size > 1 %}{{ openIssuesAggregate.max | renderNumber }}{% if openIssuesAggregate.maxMonth %}<br><small>{{ openIssuesAggregate.maxMonth }}</small>{% endif %}{% endif %}</td>
+			<td class="numeric open-count">{% if openIssuesAggregate.counts.size > 1 %}{% capture totalsSparkAlt %}Monthly open issues sparkline, ranging {{ openIssuesAggregate.min }} to {{ openIssuesAggregate.max }}{% endcapture %}{% include "spark-labeled.html", counts: openIssuesAggregate.counts, range: openIssuesAggregate.labels, alt: totalsSparkAlt, imgClass: "totals-spark" %}{% else %}{{ totals.issues.open | renderNumber }}{% endif %}</td>
 			<td class="numeric">{{ totals.issues.closed | renderNumber }}</td>
 		</tr>
 		<tr>
 			<th scope="row">{% icon "fas:code-merge" %}{% icon "fab:github" %}Pull requests</th>
-			<td class="numeric">{% if openPRsAggregate.counts.size > 1 %}<small class="totals-spark-start">{{ openPRsAggregate.counts.first | renderNumber }}</small> <img src="{% sparklineDataUri openPRsAggregate.counts, 64, 16, '#aaa', 1 %}" width="64" height="16" alt="Monthly open pull requests sparkline, ranging {{ openPRsAggregate.min }} to {{ openPRsAggregate.max }}" decoding="async" class="totals-spark" eleventy:ignore>{% endif %} {{ totals.prs.open | renderNumber }}</td>
-			<td class="numeric">{% if openPRsAggregate.counts.size > 1 %}{{ openPRsAggregate.min | renderNumber }}{% if openPRsAggregate.minMonth %}<br><small>{{ openPRsAggregate.minMonth }}</small>{% endif %}{% endif %}</td>
-			<td class="numeric">{% if openPRsAggregate.counts.size > 1 %}{{ openPRsAggregate.max | renderNumber }}{% if openPRsAggregate.maxMonth %}<br><small>{{ openPRsAggregate.maxMonth }}</small>{% endif %}{% endif %}</td>
+			<td class="numeric open-count">{% if openPRsAggregate.counts.size > 1 %}{% capture totalsSparkAlt %}Monthly open pull requests sparkline, ranging {{ openPRsAggregate.min }} to {{ openPRsAggregate.max }}{% endcapture %}{% include "spark-labeled.html", counts: openPRsAggregate.counts, range: openPRsAggregate.labels, alt: totalsSparkAlt, imgClass: "totals-spark" %}{% else %}{{ totals.prs.open | renderNumber }}{% endif %}</td>
 			<td class="numeric">{{ totals.prs.closed | renderNumber }}</td>
 		</tr>
 		<tr>
 			<th scope="row">{% icon "fas:lock-open" %}Security audits</th>
-			<td class="numeric">{% if auditsAggregate.counts.size > 1 %}<small class="totals-spark-start">{{ auditsAggregate.counts.first | renderNumber }}</small> <img src="{% sparklineDataUri auditsAggregate.counts, 64, 16, '#aaa', 1 %}" width="64" height="16" alt="Monthly open security audits sparkline, ranging {{ auditsAggregate.min }} to {{ auditsAggregate.max }}" decoding="async" class="totals-spark" eleventy:ignore>{% endif %} {{ totals.audits | renderNumber }}</td>
-			<td class="numeric">{% if auditsAggregate.counts.size > 1 %}{{ auditsAggregate.min | renderNumber }}{% if auditsAggregate.minMonth %}<br><small>{{ auditsAggregate.minMonth }}</small>{% endif %}{% endif %}</td>
-			<td class="numeric">{% if auditsAggregate.counts.size > 1 %}{{ auditsAggregate.max | renderNumber }}{% if auditsAggregate.maxMonth %}<br><small>{{ auditsAggregate.maxMonth }}</small>{% endif %}{% endif %}</td>
+			<td class="numeric open-count">{% if auditsAggregate.counts.size > 1 %}{% capture totalsSparkAlt %}Monthly open security audits sparkline, ranging {{ auditsAggregate.min }} to {{ auditsAggregate.max }}{% endcapture %}{% include "spark-labeled.html", counts: auditsAggregate.counts, range: auditsAggregate.labels, alt: totalsSparkAlt, imgClass: "totals-spark" %}{% else %}{{ totals.audits | renderNumber }}{% endif %}</td>
 			<td class="numeric"></td>
+		</tr>
+		<tr>
+			<th scope="row">{% icon "fas:download" %}{% icon "fab:npm" %}Downloads<br><small>last 12 months{% if totals.downloadsLastYearSince %}, since {{ totals.downloadsLastYearSince }}{% endif %}</small></th>
+			<td class="numeric open-count">{% if downloadsAggregate.counts.size > minimumSparklineMonths %} {% capture totalsSparkAlt %}Monthly npm downloads sparkline, ranging {{ downloadsAggregate.min | renderNumber: "0a" }} to {{ downloadsAggregate.max | renderNumber: "0a" }}{% endcapture %}{% include "spark-labeled.html", counts: downloadsAggregate.counts, range: downloadsAggregate.labels, alt: totalsSparkAlt, imgClass: "totals-spark" %}{% endif %}</td>
+			<td class="numeric">{{ totals.downloadsLastYear | renderNumber }}</td>
+		</tr>
+		<tr>
+			<th scope="row">{% icon "fas:download" %}{% icon "fab:npm" %}Downloads<br><small>all time{% if totals.downloadsSince %}, since {{ totals.downloadsSince }}{% endif %}</small></th>
+			<td class="numeric"></td>
+			<td class="numeric">{{ totals.downloads | renderNumber }}</td>
 		</tr>
 	</tbody>
 </table>

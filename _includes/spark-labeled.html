@@ -1,0 +1,12 @@
+{%- comment %} a sparkline with its start and end level with their points, and its low and high over theirs
+unless the start or end already shows them. Takes `counts`, `range`, `alt` and an optional `imgClass` {% endcomment -%}
+{%- assign startLabel = range.start | renderNumber: "0a" %}
+{%- assign endLabel = range.end | renderNumber: "0a" %}
+{%- assign minLabel = range.min | renderNumber: "0a" %}
+{%- assign maxLabel = range.max | renderNumber: "0a" %}
+<span class="{% unless imgClass %}spark {% endunless %}spark-labeled"><span class="spark-axis spark-end" style="--y: {{ range.startY }}" aria-hidden="true">{{ startLabel }}</span>
+	<span class="spark-points" style="--spark-min-x: {{ range.minX }}; --spark-max-x: {{ range.maxX }}; --spark-min-y: {{ range.minY }}">
+		{%- unless maxLabel == startLabel or maxLabel == endLabel %}<span class="spark-axis spark-point-max" aria-hidden="true">{{ maxLabel }}</span>{% endunless %}
+		<img src="{% sparklineDataUri counts, 64, 16, '#aaa', 1 %}" width="64" height="16" alt="{{ alt }}" loading="lazy" decoding="async" class="{{ imgClass | default: "spark-img" }}" eleventy:ignore>
+		{%- unless minLabel == startLabel or minLabel == endLabel %}<span class="spark-axis spark-point-min" aria-hidden="true">{{ minLabel }}</span>{% endunless %}</span>
+	<span class="spark-axis spark-end" style="--y: {{ range.endY }}" aria-hidden="true">{{ endLabel }}</span></span>
