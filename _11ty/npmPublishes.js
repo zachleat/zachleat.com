@@ -22,7 +22,7 @@ function compareVersions(a, b) {
 	return aPrerelease.localeCompare(bPrerelease, "en", { numeric: true });
 }
 
-// Most recent npm publishes from the `neglectByProject` report, newest first, one row per package
+// Most recent npm publishes from `reportData.byProject`, newest first, one row per package
 // listing each of its versions, every one linked to a GitHub release (or the repo).
 export function getRecentNpmPublishes(byProject = {}, n = 5, activeOnly = false) {
 	let publishes = Object.values(byProject).flat()

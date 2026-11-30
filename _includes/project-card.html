@@ -4,7 +4,7 @@ includes this for its non-rank `<td>`s) and any other page that wants the same i
 standalone card (a post’s own project, say).
 
 Expects, assigned by the caller before including:
-- `project`: a report.json project object (an entry from `packages`, or `neglectByProject[name]`)
+- `project`: a report.json project object (an entry from `packages`, or `reportData.byProject[name]`)
 - `cardAsRow` (optional): true to emit `<td>`s for an existing `<tr>`; omit/false for a card
 
 Optional, falls back to the projects page’s own defaults when not set by the caller:

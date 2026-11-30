@@ -66,11 +66,9 @@ function slugify(value) {
 	return value.replace(/^@/, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-// The projects table and a project card both use these, so the `#` a card shows and the row its
-// deep link lands on are always the same row.
-function getRowsByPackage(projects) {
-	// same order the projects table renders in: archived last, then Neglect descending
-	let sorted = [...projects].sort((a, b) => {
+// The projects table order: archived last, then Neglect descending.
+function sortProjects(projects) {
+	return [...projects].sort((a, b) => {
 		// Archived projects sort to the bottom, whatever their score
 		if(a.isArchived !== b.isArchived) {
 			return a.isArchived ? 1 : -1;
@@ -78,7 +76,26 @@ function getRowsByPackage(projects) {
 
 		return b.score - a.score;
 	});
+}
 
+// Keyed by `nameWithOwner` (the same `owner/repo` shape a post's `githubProjectName` front matter
+// uses); a workspace repo has several packages, with the repo-root package first.
+function getProjectsByRepo(projects) {
+	let byProject = {};
+	for(let project of projects) {
+		(byProject[project.nameWithOwner] ??= []).push(project);
+	}
+
+	for(let repoProjects of Object.values(byProject)) {
+		repoProjects.sort((a, b) => Boolean(a.workspacePath) - Boolean(b.workspacePath));
+	}
+
+	return byProject;
+}
+
+// The projects table and a project card both use these, so the `#` a card shows and the row its
+// deep link lands on are always the same row.
+function getRowsByPackage(sorted) {
 	let ids = {};
 	let ranks = {};
 	let usedIds = new Set();
@@ -115,15 +132,19 @@ export default async function() {
 			fetchJson("report-sparkline-aggregate.json"),
 		]);
 
+		let packages = sortProjects(report.projects);
+
 		return {
 			report,
-			...getRowsByPackage(report.projects),
+			packages,
+			byProject: getProjectsByRepo(report.projects),
+			...getRowsByPackage(packages),
 			neglectScoreMax: getNeglectScoreMax(report.projects),
 			sparklinesByPackage: sparklinesJson.packages,
 			downloadsRangeByPackage: getRangesBySeries(sparklinesJson.packages, "monthlyDownloads"),
 			cdnHitsRangeByPackage: getRangesBySeries(sparklinesJson.packages, "monthlyCdnHits"),
 			cdnHitsTotalByPackage: getCdnHitsTotals(sparklinesJson.packages),
-			sparklineAggregate: aggregateJson.monthlyReleases,
+			sparklineAggregates: aggregateJson,
 		};
 	} catch(e) {
 		if(process.env.NODE_ENV === "production") {
@@ -134,6 +155,8 @@ export default async function() {
 		console.log("Failed getting the project report, returning empty");
 		return {
 			report: { projects: [] },
+			packages: [],
+			byProject: {},
 			rowIdByPackage: {},
 			rankByPackage: {},
 			neglectScoreMax: NEGLECT_DOMAIN_MIN,
@@ -141,7 +164,7 @@ export default async function() {
 			downloadsRangeByPackage: {},
 			cdnHitsRangeByPackage: {},
 			cdnHitsTotalByPackage: {},
-			sparklineAggregate: { start: "2018-01", counts: [] },
+			sparklineAggregates: { monthlyReleases: { start: "2018-01", counts: [] } },
 		};
 	}
 };

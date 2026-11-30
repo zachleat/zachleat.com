@@ -1,4 +1,4 @@
-{%- assign npmPublishes = neglectByProject | recentNpmPublishes: 5 %}
+{%- assign npmPublishes = reportData.byProject | recentNpmPublishes: 5 %}
 {%- if npmPublishes.size > 0 %}
 	<div class="rail-activity rail-npm-publishes hide-singlecol">
 		<div class="top5">Recent npm Publishes</div>

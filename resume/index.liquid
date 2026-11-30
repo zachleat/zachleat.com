@@ -1,11 +1,10 @@
----
-layout: layouts/page.liquid
-title: Résumé
-hidePostsInSidebar: true
-stylesheets:
- - "/resume/index.css"
-scripts:
- - "/static/details-utils.js"
+---js
+export const layout = "layouts/page.liquid";
+export const title = "Résumé";
+export const hidePostsInSidebar = true;
+export const stylesheets = ["/resume/index.css"];
+export const scripts = ["/static/details-utils.js"];
+export const now = new Date();
 ---
 <div class="h-resume">
 	<header class="resume-header h-card p-contact">
@@ -81,10 +80,10 @@ scripts:
 			<li>
 				<strong>Open Source</strong>
 				<ul class="resume-desc">
-					<li><a href="https://www.11ty.dev/">{% twitterImageAvatar "eleven_ty" %}Eleventy</a> <span class="resume-subnote">(☆ {{ stargazers.eleventy | renderNumber }})</span> <span class="p-skill">creator and maintainer</span>.
+					{%- assign eleventyPackage = reportData.byProject["11ty/buildawesome"] | where: "packageName", "@11ty/eleventy" | first %}
+					<li><a href="https://www.11ty.dev/">{% twitterImageAvatar "eleven_ty" %}Eleventy</a> <span class="resume-subnote">(☆ {{ eleventyPackage.stars | renderNumber }})</span> <span class="p-skill">creator and maintainer</span>.
 						<ul>
 							<li>Used in production by Google, V8, W3C, Cern, MIT, Stanford, WebPageTest, CSS-Tricks, Netlify, Red Hat, <a href="https://www.11ty.dev/#logos">and others</a>.</li>
-							{%- assign eleventyPackage = neglectByProject["11ty/buildawesome"] | where: "packageName", "@11ty/eleventy" | first %}
 							<li>Shipped <a href="https://www.11ty.dev/blog/stability/">56 versions</a>, with {{ eleventyPackage.downloadsAllTime | renderNumber }} downloads (npm), in use by <a href="https://github.com/11ty/eleventy/network/dependents">65<abbr title="thousand">K</abbr>+ repositories (GitHub)</a>.</li>
 							<li>Three-time winner of the Google Open Source Peer Bonus Award in <a href="https://opensource.googleblog.com/2018/03/congratulating-open-source-peer-bonus-winners.html" class="dtstart">2018</a>, <a href="https://opensource.googleblog.com/2019/04/google-open-source-peer-bonus-winners.html" class="dtstart">2019</a>, and <a href="https://opensource.googleblog.com/2022/03/Announcing-First-Group-of-Google-Open-Source-Peer-Bonus-Winners-in-2022.html">2022</a> and <a href="https://www.producthunt.com/products/eleventy">#1 Product of the Day</a> on Product Hunt.</li>
 							<li><span class="resume-nbsp">{% twitterImageAvatar "addyosmani" %}Addy</span> Osmani called it <em>“absolutely wonderful.”</em></li>

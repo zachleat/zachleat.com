@@ -38,7 +38,7 @@ classes:
 		<article class="content-sibling project-cards">
 {%- for githubProject in githubProjects %}
 {%- assign githubProject = githubProject | strip %}
-{%- assign projectMatches = neglectByProject[githubProject] %}
+{%- assign projectMatches = reportData.byProject[githubProject] %}
 {%- if projectMatches %}
 {%- comment %} a workspace repo publishes more than one package, each with its own card {% endcomment -%}
 			{%- for project in projectMatches %}

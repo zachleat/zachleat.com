@@ -429,7 +429,7 @@ modules:
 {%- endfor %}
 </ul>
 
-{%- assign npmPublishes = neglectByProject | recentNpmPublishes: 12, true %}
+{%- assign npmPublishes = reportData.byProject | recentNpmPublishes: 12, true %}
 {%- if npmPublishes.size > 0 %}
 <h4>Recent Publishes</h4>
 <ol class="recent-publishes">
