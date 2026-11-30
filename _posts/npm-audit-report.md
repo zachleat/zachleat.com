@@ -9,6 +9,7 @@ seo:
 posterImage:
   name: Peter Conrad
   source: https://unsplash.com/photos/a-red-security-sign-and-a-blue-security-sign-UA8PwPht1Vw
+githubProjectName: zachleat/prototype-pollution-report
 ---
 ## Meaningful Audits are Important
 
