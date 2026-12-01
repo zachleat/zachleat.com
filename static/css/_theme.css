@@ -1899,19 +1899,12 @@ a[href].tag-inline:not(.tag-borderless),
 		border-radius: .25em;
 		flex: none;
 	}
-	/* sparkline-svg emits width="100%" height="100%", so the image carries a ratio but no
-	   intrinsic size. Firefox then sizes it as a flex item against the 300x150 default object
-	   size, which blows out this container’s fit-content width—hence definite ones. Sized via
-	   `.spark .spark-img` (three classes once nested here) rather than a bare `.spark-img`
-	   (two): the generic `.spark .spark-img { width: 100%; height: auto }` rule under
-	   Sparkline—used for post popularity and the rail—ties a bare nesting on specificity and
-	   sits later in the file, so it would otherwise win and stretch these to their flex
-	   container’s full width. */
-	.spark .spark-img {
+	/* sparkline-svg emits a ratio but no intrinsic size, which Firefox blows out to 300x150 as a flex item. */
+	.tiny-trend .spark-img {
 		width: 64px;
 		height: 16px;
 	}
-	.spark {
+	.tiny-trend {
 		display: flex;
 		gap: .15em;
 		/* not `stretch`: an img is a flex item like any other, and stretching one that carries
@@ -1921,7 +1914,7 @@ a[href].tag-inline:not(.tag-borderless),
 		width: fit-content;
 	}
 	/* the table's popularity column stretches its sparklines to the column width the numbers set */
-	td.popularity .spark {
+	td.popularity .tiny-trend {
 		width: auto;
 		min-width: 90px;
 		max-width: 120px;
@@ -1930,7 +1923,10 @@ a[href].tag-inline:not(.tag-borderless),
 		/* the sparkline adds nothing to the column's width, so it fills whatever the numbers set */
 		contain: inline-size;
 	}
-	td.popularity .spark .spark-img {
+	td.popularity .tiny-trend::after {
+		min-width: auto;
+	}
+	td.popularity .tiny-trend .spark-img {
 		width: 100%;
 	}
 	/* stretches to the column width the score pill sets, like the popularity column */
@@ -1938,15 +1934,17 @@ a[href].tag-inline:not(.tag-borderless),
 		width: auto;
 		min-width: 60px;
 		contain: inline-size;
-		/* match the pill's trailing margin, so their right edges line up */
-		margin-inline-end: .25em;
+	}
+	.neglect-spark::before,
+	.neglect-spark::after {
+		min-width: auto;
 	}
 	.neglect-spark .spark-img {
 		width: 100%;
 		height: 12px;
 	}
 	.neglect-spark {
-		--spark-height: 12px;
+		--tiny-trend-height: 12px;
 	}
 	/* never moved: still shown, but not at the weight of a row that did */
 	.neglect-spark--unchanged {
@@ -1963,7 +1961,7 @@ a[href].tag-inline:not(.tag-borderless),
 		display: block;
 		margin-block-start: .25em;
 	}
-	.spark + .stars,
+	.tiny-trend + .stars,
 	.cdn-hits + .stars {
 		display: block;
 		margin-block-start: .25em;
@@ -1976,18 +1974,6 @@ a[href].tag-inline:not(.tag-borderless),
 	}
 	.version > small {
 		display: block;
-	}
-	.spark-axis {
-		font-size: .6153846153846em; /* 8px /13 */
-		line-height: 1;
-		color: var(--z-color-text-secondary);
-		font-variant-numeric: tabular-nums;
-	}
-	.spark-end {
-		font-size: .8em;
-	}
-	:is(.spark-point-min, .spark-point-max) {
-		font-size: .55em;
 	}
 	/* lines up with the metadata row below it, clear of the icon that leads the name */
 	.description {
@@ -2891,33 +2877,82 @@ select[data-filter-key]:focus-visible {
 }
 
 /* Sparkline with its low and high labeled over the bottom and top of the graph, at the points they mark */
-.spark-points {
+.tiny-trend-points {
 	position: relative;
 	/* not inline-block, whose line box would make it taller than the graph the labels align to */
 	display: inline-flex;
 	vertical-align: middle;
-	/* room for a label (.6153846153846em) and its 1px gap on each side, so neither collides with nearby text */
-	margin-block: calc(.6153846153846em + 6px);
 }
-.spark-labeled {
+/* registered as lengths so the em resolves here, not at the smaller start/end labels that also read them */
+@property --tiny-trend-space-start {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --tiny-trend-space-end {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+.tiny-trend {
+	margin-block: .5em;
+	/* half a .7em start/end label, which overhangs the graph when level with its top or bottom */
+	--tiny-trend-space-start: .35em;
+	--tiny-trend-space-end: .35em;
+}
+/* room for a high/low label (.55em) and a small gap, only on the side that shows one */
+.tiny-trend:has(> .tiny-trend-points > .tiny-trend-max) {
+	--tiny-trend-space-start: .5em;
+}
+.tiny-trend:has(> .tiny-trend-points > .tiny-trend-min) {
+	--tiny-trend-space-end: .5em;
+}
+.tiny-trend-points {
+	margin-block: var(--tiny-trend-space-start) var(--tiny-trend-space-end);
+}
+.tiny-trend {
 	display: inline-flex;
 	align-items: center;
 	gap: .15em;
 	vertical-align: middle;
 }
 /* the graph takes what the start and end labels leave */
-.spark-labeled .spark-points {
+.tiny-trend .tiny-trend-points {
 	flex: 1;
 	min-width: 0;
+	/* the widest the projects table stretches one */
+	max-width: 120px;
 }
-/* centered on the graph, then moved level with its point */
-.spark-end {
-	translate: 0 calc((.5 - var(--y)) * var(--spark-height, 16px));
+.tiny-trend .spark-img {
+	width: 100%;
+	height: auto;
 }
-.spark-end,
-.spark-point-min,
-.spark-point-max {
-	font-size: .6153846153846em;
+/* start and end labels, centered on the graph then moved level with their points (empty alt text since the img alt covers them) */
+.tiny-trend::before,
+.tiny-trend::after {
+	font-size: .7em;
+	/* the second term recenters on the graph when its top and bottom room differ */
+	translate: 0 calc((.5 - var(--y)) * var(--tiny-trend-height, 16px) + (var(--tiny-trend-space-start) - var(--tiny-trend-space-end)) / 2);
+	/* about three digits, so graphs line up regardless of their label lengths */
+	flex: none;
+	min-width: 4ch;
+}
+.tiny-trend::before {
+	text-align: end;
+	--y: var(--tiny-trend-start-y);
+	content: attr(data-start);
+	content: attr(data-start) / "";
+}
+.tiny-trend::after {
+	text-align: start;
+	--y: var(--tiny-trend-end-y);
+	content: attr(data-end);
+	content: attr(data-end) / "";
+}
+.tiny-trend::before,
+.tiny-trend::after,
+.tiny-trend-min,
+.tiny-trend-max {
 	line-height: 1;
 	font-weight: 400;
 	font-style: normal;
@@ -2925,22 +2960,23 @@ select[data-filter-key]:focus-visible {
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 }
-.spark-point-min,
-.spark-point-max {
+.tiny-trend-min,
+.tiny-trend-max {
+	font-size: .55em;
 	position: absolute;
 	/* shifting by the same fraction keeps an end label inside the line's edges */
 	inset-inline-start: calc(var(--x) * 100%);
 	translate: calc(var(--x) * -100%) 0;
 }
-.spark-point-max {
-	--x: var(--spark-max-x);
+.tiny-trend-max {
+	--x: var(--tiny-trend-max-x);
 	/* just clear of its point, which is the graph's top edge unless a minimum scale leaves headroom */
-	inset-block-end: calc(var(--spark-max-y, 1) * 100% + 1px);
+	inset-block-end: calc(var(--tiny-trend-max-y, 1) * 100% + 1px);
 }
-.spark-point-min {
-	--x: var(--spark-min-x);
+.tiny-trend-min {
+	--x: var(--tiny-trend-min-x);
 	/* just clear of its point, which is the graph's bottom edge only when the line reaches 0 */
-	inset-block-start: calc((1 - var(--spark-min-y, 0)) * 100% + 1px);
+	inset-block-start: calc((1 - var(--tiny-trend-min-y, 0)) * 100% + 1px);
 }
 
 /* Sparkline */

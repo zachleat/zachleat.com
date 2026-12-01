@@ -22,7 +22,7 @@ import pluginCss from "./_11ty/cssPlugin.js";
 import pluginImageAvatar, { getIndieAvatarUrl } from "./_11ty/imageAvatarPlugin.js";
 import pluginWebmentions from "./_11ty/webmentionsPlugin.js";
 import pluginAnalytics from "./_11ty/analyticsPlugin.js";
-import { leftpad, getEndDateFromWeekNumber, getWeekOfYear } from "./_11ty/util.js";
+import { leftpad, getEndDateFromWeekNumber, getWeekOfYear, getSparkLabels } from "./_11ty/util.js";
 import { getRecentNpmPublishes } from "./_11ty/npmPublishes.js";
 
 const JS_ENABLED = true;
@@ -295,6 +295,8 @@ export default async function($config) {
 		}
 		return count.size;
 	});
+
+	$config.addLiquidFilter("sparkLabels", values => getSparkLabels((typeof values === "string" ? values.split(",") : values).map(Number)));
 
 	$config.addLiquidFilter("renderNumber", function renderNumber(num, format = "0,0") {
 		return numeral(parseInt(num, 10)).format(format);

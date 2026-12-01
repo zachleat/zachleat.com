@@ -27,7 +27,7 @@ function getPointPosition(counts, value) {
 	return counts.length > 1 ? Math.round(index / (counts.length - 1) * 1000) / 1000 : 0.5;
 }
 
-// A sparkline's low, high, start and end, with where each sits on the graph (for spark-labeled.html).
+// A sparkline's low, high, start and end, with where each sits on the graph (for tiny-trend.html).
 export function getSparkLabels(counts = []) {
 	if(!counts.length) {
 		return null;

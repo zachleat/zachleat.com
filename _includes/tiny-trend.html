@@ -1,0 +1,15 @@
+{%- comment %} a sparkline with its start and end level with their points, and its low and high over theirs
+unless the start or end already shows them. Takes `counts`, `range`, `label` (what the series measures) and an optional `imgClass` {% endcomment -%}
+{%- assign startLabel = range.start | renderNumber: "0a" %}
+{%- assign endLabel = range.end | renderNumber: "0a" %}
+{%- assign minLabel = range.min | renderNumber: "0a" %}
+{%- assign maxLabel = range.max | renderNumber: "0a" %}
+{%- assign tinyTrendShowMin = true %}{% if minLabel == startLabel or minLabel == endLabel %}{% assign tinyTrendShowMin = false %}{% endif %}
+{%- assign tinyTrendShowMax = true %}{% if maxLabel == startLabel or maxLabel == endLabel %}{% assign tinyTrendShowMax = false %}{% endif %}
+{%- comment %} values in the order they appear along the line {% endcomment -%}
+{%- capture tinyTrendAlt %}{{ label }}: start{% unless minLabel == maxLabel %}{% if minLabel == startLabel %} low{% elsif maxLabel == startLabel %} high{% endif %}{% endunless %} {{ startLabel }}{% if tinyTrendShowMin and range.minX < range.maxX %}, low {{ minLabel }}{% endif %}{% if tinyTrendShowMax %}, high {{ maxLabel }}{% endif %}{% if tinyTrendShowMin and range.minX >= range.maxX %}, low {{ minLabel }}{% endif %}, end{% unless minLabel == maxLabel %}{% if minLabel == endLabel %} low{% elsif maxLabel == endLabel %} high{% endif %}{% endunless %} {{ endLabel }}{% endcapture %}
+<span class="tiny-trend" data-start="{{ startLabel }}" data-end="{{ endLabel }}" style="--tiny-trend-start-y: {{ range.startY }}; --tiny-trend-end-y: {{ range.endY }}">
+	<span class="tiny-trend-points" style="--tiny-trend-min-x: {{ range.minX }}; --tiny-trend-max-x: {{ range.maxX }}; --tiny-trend-min-y: {{ range.minY }}">
+		{%- if tinyTrendShowMax %}<span class="tiny-trend-label tiny-trend-max" aria-hidden="true">{{ maxLabel }}</span>{% endif %}
+		<img src="{% sparklineDataUri counts, 64, 16, '#aaa', 1 %}" width="64" height="16" alt="{{ tinyTrendAlt }}" loading="lazy" decoding="async" class="{{ imgClass | default: "spark-img" }}" eleventy:ignore>
+		{%- if tinyTrendShowMin %}<span class="tiny-trend-label tiny-trend-min" aria-hidden="true">{{ minLabel }}</span>{% endif %}</span></span>

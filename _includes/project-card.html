@@ -55,8 +55,8 @@ worth showing on its own—so plenty of projects still leave the Popularity sect
 {%- assign neglectStartLabel = neglectStart | round %}
 {%- assign neglectEndLabel = neglectEnd | round %}
 {%- comment %} the start and end labels sit level with their points, as a 0–1 fraction of the graph's height
-from the bottom; the graph spans at least 10 points, so small wiggles stay small {% endcomment -%}
-{%- assign neglectMinScale = 10 %}
+from the bottom; the graph spans at least 5 points, so small wiggles stay small {% endcomment -%}
+{%- assign neglectMinScale = 5 %}
 {%- assign neglectRange = neglectMax | minus: neglectMin %}
 {%- if neglectRange < neglectMinScale %}{% assign neglectRange = neglectMinScale %}{% endif %}
 {%- assign neglectStartY = neglectStart | minus: neglectMin | divided_by: neglectRange | round: 3 %}
@@ -71,13 +71,12 @@ from the bottom; the graph spans at least 10 points, so small wiggles stay small
 {%- comment %} a flat line recedes behind the rows that moved {% endcomment -%}
 {%- if neglectMinLabel == neglectMaxLabel %}{% assign neglectSparkClass = " neglect-spark--unchanged" %}{% endif %}
 {%- comment %} the only place the scores are exact, the labels being rounded {% endcomment -%}
-{%- capture neglectSparkAlt %}Neglect score history sparkline for {{ project.packageName | default: project.nameWithOwner }}, ranging {{ neglectMin | significantDigits: 2 }}% to {{ neglectMax | significantDigits: 2 }}%{% endcapture -%}
-<span class="spark spark-labeled neglect-spark{{ neglectSparkClass }}"><span class="spark-axis spark-end" style="--y: {{ neglectStartY }}" aria-hidden="true">{{ neglectStartLabel }}</span>
-	<span class="spark-points" style="--spark-min-x: {{ neglectMinX }}; --spark-max-x: {{ neglectMaxX }}; --spark-max-y: {{ neglectMaxY }}">
-		{%- if showNeglectMax %}<span class="spark-axis spark-point-max" aria-hidden="true">{{ neglectMaxLabel }}</span>{% endif %}
+{%- capture neglectSparkAlt %}Neglect score for {{ project.packageName | default: project.nameWithOwner }}: start{% unless neglectMinLabel == neglectMaxLabel %}{% if neglectMinLabel == neglectStartLabel %} low{% elsif neglectMaxLabel == neglectStartLabel %} high{% endif %}{% endunless %} {{ neglectStart | significantDigits: 2 }}%{% if showNeglectMin and neglectMinX < neglectMaxX %}, low {{ neglectMin | significantDigits: 2 }}%{% endif %}{% if showNeglectMax %}, high {{ neglectMax | significantDigits: 2 }}%{% endif %}{% if showNeglectMin and neglectMinX >= neglectMaxX %}, low {{ neglectMin | significantDigits: 2 }}%{% endif %}, end{% unless neglectMinLabel == neglectMaxLabel %}{% if neglectMinLabel == neglectEndLabel %} low{% elsif neglectMaxLabel == neglectEndLabel %} high{% endif %}{% endunless %} {{ neglectEnd | significantDigits: 2 }}%{% endcapture -%}
+<span class="tiny-trend neglect-spark{{ neglectSparkClass }}" data-start="{{ neglectStartLabel }}" data-end="{{ neglectEndLabel }}" style="--tiny-trend-start-y: {{ neglectStartY }}; --tiny-trend-end-y: {{ neglectEndY }}">
+	<span class="tiny-trend-points" style="--tiny-trend-min-x: {{ neglectMinX }}; --tiny-trend-max-x: {{ neglectMaxX }}; --tiny-trend-max-y: {{ neglectMaxY }}">
+		{%- if showNeglectMax %}<span class="tiny-trend-label tiny-trend-max" aria-hidden="true">{{ neglectMaxLabel }}</span>{% endif %}
 		<img src="{% sparklineDataUri neglectHistory, 36, 12, '#aaa', 1, neglectMinScale %}" width="36" height="12" alt="{{ neglectSparkAlt }}" loading="lazy" decoding="async" class="spark-img" eleventy:ignore>
-		{%- if showNeglectMin %}<span class="spark-axis spark-point-min" aria-hidden="true">{{ neglectMinLabel }}</span>{% endif %}</span>
-	<span class="spark-axis spark-end" style="--y: {{ neglectEndY }}" aria-hidden="true">{{ neglectEndLabel }}</span></span>
+		{%- if showNeglectMin %}<span class="tiny-trend-label tiny-trend-min" aria-hidden="true">{{ neglectMinLabel }}</span>{% endif %}</span></span>
 {%- endif %}
 {%- endif %}
 {%- endcapture %}
@@ -150,9 +149,8 @@ points to read as a trend, so it shows the count alone {% endcomment -%}
 {%- assign downloadsByMonth = reportData.sparklinesByPackage[ project.packageName ].monthlyDownloads %}
 {%- assign downloadsRange = reportData.downloadsRangeByPackage[ project.packageName ] %}
 {%- if project.downloadsAllTime > minimumDownloads and downloadsByMonth.counts.size > minimumSparklineMonths %}
-{%- capture sparkAlt %}Monthly downloads sparkline for {{ project.packageName }}, ranging {{ downloadsRange.min | renderNumber: "0a" }} to {{ downloadsRange.max | renderNumber: "0a" }}{% endcapture -%}
-{%- comment %} the alt text carries the same range, so the visible labels are decoration {% endcomment -%}
-{%- include "spark-labeled.html", counts: downloadsByMonth.counts, range: downloadsRange, alt: sparkAlt %}
+{%- capture sparkLabel %}Monthly downloads for {{ project.packageName }}{% endcapture -%}
+{%- include "tiny-trend.html", counts: downloadsByMonth.counts, range: downloadsRange, label: sparkLabel %}
 {%- endif %}
 {%- comment %} jsDelivr CDN hits: a `<script src>` load count, not an install—a
 different signal npm downloads can’t see, gated at its own, much smaller scale {% endcomment -%}
@@ -160,8 +158,8 @@ different signal npm downloads can’t see, gated at its own, much smaller scale
 {%- assign cdnHitsRange = reportData.cdnHitsRangeByPackage[ project.packageName ] %}
 {%- if cdnHitsTotal > minimumCdnHits %}<span class="cdn-hits"><small>{% icon "fas:download" %}</small><small class="source-pill">cdn (12mo)</small>{{ cdnHitsTotal | renderNumber: "0a" }}</span>{% endif %}
 {%- if cdnHitsTotal > minimumCdnHits and cdnHitsByMonth.counts.size > minimumSparklineMonths %}
-{%- capture cdnSparkAlt %}Monthly jsDelivr CDN hits sparkline for {{ project.packageName }}, ranging {{ cdnHitsRange.min | renderNumber: "0a" }} to {{ cdnHitsRange.max | renderNumber: "0a" }}{% endcapture -%}
-{%- include "spark-labeled.html", counts: cdnHitsByMonth.counts, range: cdnHitsRange, alt: cdnSparkAlt %}
+{%- capture cdnSparkLabel %}Monthly jsDelivr CDN hits for {{ project.packageName }}{% endcapture -%}
+{%- include "tiny-trend.html", counts: cdnHitsByMonth.counts, range: cdnHitsRange, label: cdnSparkLabel %}
 {%- endif %}
 {%- endcapture %}
 
