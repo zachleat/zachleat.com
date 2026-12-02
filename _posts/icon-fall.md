@@ -26,7 +26,8 @@ It’s in use on this page (if you are on my web site and not in a feed reader).
 
 It has options for `count` (attribute, number of icons) and a comma separated list of colors (via `--icon-fall-colors` custom property).
 
-<script type="module" src="/static/icon-fall.js"></script>
+{% comment %} disabled while site-wide icon-fall is enabled in _includes/layouts/default.liquid {% endcomment %}
+{% comment %} <script type="module" src="/static/icon-fall.js"></script>{% endcomment %}
 <is-land on:media="(prefers-reduced-motion: no-preference)">
 	<icon-fall count="20" style="--icon-fall-colors: #548cd8,#f36945,#00a776">
 		{% icon "fab:font-awesome" %}
