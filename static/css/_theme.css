@@ -2589,13 +2589,22 @@ a[href].tag-inline:not(.tag-borderless),
 	/* Page and site stats share columns so icons line up */
 	.rail-stats-rows {
 		display: grid;
-		grid-template-columns: repeat(5, auto);
+		grid-template-columns: repeat(4, auto);
 		justify-content: start;
 		align-items: center;
 		gap: .25em 0;
 		margin: 0;
 	}
-	.rail-stats-rows :is(dd, .tag-social) {
+	/* Subgrid so video views can sit below page views without disturbing auto-placement */
+	.rail-stats-rows dd {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: subgrid;
+		align-items: center;
+		row-gap: 0;
+		margin: 0;
+	}
+	.rail-stats-rows .tag-social {
 		display: contents;
 	}
 	/* Label on its own line above its pills */
@@ -2609,11 +2618,21 @@ a[href].tag-inline:not(.tag-borderless),
 	.rail-stats-rows .tag-social {
 		font-size: 0.6875em; /* 11px /16 */
 	}
+	.rail-stats-rows :is(.tag-social--view, .tag-social--boost, .tag-social--like, .tag-social--reply) { grid-row: 1; }
 	.rail-stats-rows .tag-social--view { grid-column: 1; }
-	.rail-stats-rows .tag-social--media { grid-column: 2; }
-	.rail-stats-rows .tag-social--boost { grid-column: 3; }
-	.rail-stats-rows .tag-social--like { grid-column: 4; }
-	.rail-stats-rows .tag-social--reply { grid-column: 5; }
+	.rail-stats-rows .tag-social--boost { grid-column: 2; }
+	.rail-stats-rows .tag-social--like { grid-column: 3; }
+	.rail-stats-rows .tag-social--reply { grid-column: 4; }
+	.rail-stats-rows .tag .tag-social--media {
+		grid-row: 2;
+		grid-column: 1;
+		margin-block-start: .25em;
+		border: 1px solid;
+		border-radius: .5em;
+	}
+	.rail-stats-rows .tag-social--media:empty {
+		display: none;
+	}
 	.rail .rail-stats :link:not(:hover, :focus) {
 		--icon-color-override: initial;
 	}
