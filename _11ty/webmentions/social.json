@@ -7386,6 +7386,22 @@
 			"type": "entry",
 			"author": {
 				"type": "card",
+				"name": "Jan Nicklas",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ljf3yu2v76nkwbc2j36u5akf/bafkreighpnxuzitonrbg6by4b7oek73fasooolajgxupgqc7wvt4ig2p5e",
+				"url": "https://bsky.app/profile/jantimon.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n33a3zakac26#liked_by_did:plc:ljf3yu2v76nkwbc2j36u5akf",
+			"published": null,
+			"wm-received": "2026-11-30T16:38:02.023Z",
+			"wm-id": "8c83b8c04db5",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n33a3zakac26#liked_by_did:plc:ljf3yu2v76nkwbc2j36u5akf",
+			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
 				"name": "Michael",
 				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:dmgoddsemnyljdrp4jgt4dam/bafkreiceamr3su5jnraffld424q2i5vw3dap5aei43qliywmg7glbm6exi",
 				"url": "https://bsky.app/profile/mwdelaney.me"
@@ -7552,7 +7568,7 @@
 			},
 			"url": "https://bsky.app/profile/zachleat.com/post/3n33a3zakac26#reposted_by_did:plc:xpchjovbk6sxl3bv74z7cs54",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:36.622Z",
+			"wm-received": "2026-11-30T15:13:56.000Z",
 			"wm-id": "49a91067eaae",
 			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n33a3zakac26#reposted_by_did:plc:xpchjovbk6sxl3bv74z7cs54",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -7600,7 +7616,7 @@
 			"type": "entry",
 			"author": {
 				"type": "card",
-				"name": "jerad",
+				"name": "Jerad Sloan",
 				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:73yshv4tm6j4yd7al7p3yyql/bafkreidqcl4iqfnxiqqonfbrkowbsn4ut4yrgm6jxlqnawexy4yeos4vvi",
 				"url": "https://bsky.app/profile/jeradsloan.bsky.social"
 			},
@@ -7611,6 +7627,340 @@
 			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n33b3l7yvc2t#liked_by_did:plc:73yshv4tm6j4yd7al7p3yyql",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
 			"wm-property": "like-of"
+		}
+	],
+	"https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n": [
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Zach Leatherman",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:xpchjovbk6sxl3bv74z7cs54/bafkreie4yypxcxrte6shppdo6glzt7gtmueprazp3xndeksuw2uid2ecfm",
+				"url": "https://bsky.app/profile/zachleat.com"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n",
+			"published": "2026-12-03T21:21:26.747Z",
+			"wm-received": "2026-12-03T21:21:26.747Z",
+			"wm-id": "aeff8b0c93b4",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "syndication",
+			"content": {
+				"text": "In lieu of the traditional <snow-fall>, this year on my website I decided to go with its sister component <icon-fall> and <i class=\"fa-regular fa-snowflake\"></i>:\n\nhttps://www.zachleat.com/web/icon-fall/"
+			}
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "DIANA",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:e2mc2tmqpkgrvrtr2qkwnnus/bafkreigbin2cyyox6xokjdw63lm5mgts7paecquxwfyr3awpjzqgu5fhye",
+				"url": "https://bsky.app/profile/diana2.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:e2mc2tmqpkgrvrtr2qkwnnus",
+			"published": null,
+			"wm-received": "2026-12-04T14:41:17.149Z",
+			"wm-id": "7e29281889a1",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:e2mc2tmqpkgrvrtr2qkwnnus",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Xab",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:pftjufgriyqcvqys2av3q3o6/bafkreic3ngbzwuvafgv6utvehxbvpkjoswzdd6sbp347azm3ldzzx3ohke",
+				"url": "https://bsky.app/profile/andreacorinti.com"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:pftjufgriyqcvqys2av3q3o6",
+			"published": null,
+			"wm-received": "2026-12-04T11:00:19.333Z",
+			"wm-id": "997ef34eb5bc",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:pftjufgriyqcvqys2av3q3o6",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Emmett",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:dl57keifbkjqjur5jl7xwl5r/bafkreierm5iypg6qls7j6abyglul6hhwqikx7ndlkuenmmpoqc3atjzpja",
+				"url": "https://bsky.app/profile/emmettnaughton.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:dl57keifbkjqjur5jl7xwl5r",
+			"published": null,
+			"wm-received": "2026-12-04T03:38:18.027Z",
+			"wm-id": "0d36624e5c75",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:dl57keifbkjqjur5jl7xwl5r",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "jrmeyerhofer.bsky.social",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:hd3lzoy5ilndkdmdeiqgb4ru/bafkreianwc3dfofslgslifiwkioa5clpxsse7bf6wpbpwjjcvj5pldixoa",
+				"url": "https://bsky.app/profile/jrmeyerhofer.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:hd3lzoy5ilndkdmdeiqgb4ru",
+			"published": null,
+			"wm-received": "2026-12-04T03:26:13.847Z",
+			"wm-id": "290439c30cd1",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:hd3lzoy5ilndkdmdeiqgb4ru",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "stringy",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:4hiujc3ooxqumcjygkjclegw/bafkreihcilskoiwjafludidlwoxqtnpfsoygbhgwkdajsedig3yspwdeta",
+				"url": "https://bsky.app/profile/stringyland.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:4hiujc3ooxqumcjygkjclegw",
+			"published": null,
+			"wm-received": "2026-12-04T00:51:00.932Z",
+			"wm-id": "1f09f057465a",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:4hiujc3ooxqumcjygkjclegw",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Michael",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:dmgoddsemnyljdrp4jgt4dam/bafkreiceamr3su5jnraffld424q2i5vw3dap5aei43qliywmg7glbm6exi",
+				"url": "https://bsky.app/profile/mwdelaney.me"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:dmgoddsemnyljdrp4jgt4dam",
+			"published": null,
+			"wm-received": "2026-12-04T00:45:29.193Z",
+			"wm-id": "2fe6a9dc5ae7",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:dmgoddsemnyljdrp4jgt4dam",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Sergio",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:kgrbnhf2bdyk2nbwf44xcxpc/bafkreibermu5o6cwinqkwavjne2lh7w2gunbzcugsefvfyd2mnranrf23m",
+				"url": "https://bsky.app/profile/sergio1984.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:kgrbnhf2bdyk2nbwf44xcxpc",
+			"published": null,
+			"wm-received": "2026-12-03T22:17:26.683Z",
+			"wm-id": "1532ebf979f1",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:kgrbnhf2bdyk2nbwf44xcxpc",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Christian Denat",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:oqtskndftum5cvyu6nkp3tio/bafkreiek6x5vj52woxowxo7wi7bmrfg2f2skakhlebt6dj5x3fu5ptlluu",
+				"url": "https://bsky.app/profile/chdenat.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:oqtskndftum5cvyu6nkp3tio",
+			"published": null,
+			"wm-received": "2026-12-03T22:08:46.744Z",
+			"wm-id": "ff4499a9d4dc",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:oqtskndftum5cvyu6nkp3tio",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Jimpogo",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:wn3bbjd5hkygt53v3us576rp/bafkreieplxssrc5hnmsyfh2is36h2zsfdcct53w36jxvw44mdauvbeurri",
+				"url": "https://bsky.app/profile/jimpogo.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:wn3bbjd5hkygt53v3us576rp",
+			"published": null,
+			"wm-received": "2026-12-03T21:47:16.581Z",
+			"wm-id": "c35f12d42791",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:wn3bbjd5hkygt53v3us576rp",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Nilesh Prajapati",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:wsvbkey2oifwfbsjbwigre7x/bafkreih5fynek6znpm3n5dkvcltnxmmza4hfp4p7cvcmdfza6qttzmnzpq",
+				"url": "https://bsky.app/profile/nileshprajapati.com"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:wsvbkey2oifwfbsjbwigre7x",
+			"published": null,
+			"wm-received": "2026-12-03T21:22:44.773Z",
+			"wm-id": "1f44d69b809d",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:wsvbkey2oifwfbsjbwigre7x",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Jerad Sloan",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:73yshv4tm6j4yd7al7p3yyql/bafkreidqcl4iqfnxiqqonfbrkowbsn4ut4yrgm6jxlqnawexy4yeos4vvi",
+				"url": "https://bsky.app/profile/jeradsloan.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:73yshv4tm6j4yd7al7p3yyql",
+			"published": null,
+			"wm-received": "2026-12-03T21:22:42.292Z",
+			"wm-id": "8c07c26d8a9e",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#liked_by_did:plc:73yshv4tm6j4yd7al7p3yyql",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Nilesh Prajapati",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:wsvbkey2oifwfbsjbwigre7x/bafkreih5fynek6znpm3n5dkvcltnxmmza4hfp4p7cvcmdfza6qttzmnzpq",
+				"url": "https://bsky.app/profile/nileshprajapati.com"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#reposted_by_did:plc:wsvbkey2oifwfbsjbwigre7x",
+			"published": null,
+			"wm-received": "2026-12-03T21:21:26.747Z",
+			"wm-id": "2f720fab7581",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7ftunsr2n#reposted_by_did:plc:wsvbkey2oifwfbsjbwigre7x",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "repost-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Zach Leatherman",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:xpchjovbk6sxl3bv74z7cs54/bafkreie4yypxcxrte6shppdo6glzt7gtmueprazp3xndeksuw2uid2ecfm",
+				"url": "https://bsky.app/profile/zachleat.com"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a",
+			"published": "2026-12-03T21:24:00.893Z",
+			"wm-received": "2026-12-03T21:24:01.945Z",
+			"wm-id": "d2c78575222f",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "in-reply-to",
+			"content": {
+				"text": "but you can go with www.zachleat.com/web/snow-fall/ if you want — it’s still there"
+			}
+		}
+	],
+	"https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a": [
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Zach Leatherman",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:xpchjovbk6sxl3bv74z7cs54/bafkreie4yypxcxrte6shppdo6glzt7gtmueprazp3xndeksuw2uid2ecfm",
+				"url": "https://bsky.app/profile/zachleat.com"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a",
+			"published": "2026-12-03T21:24:00.893Z",
+			"wm-received": "2026-12-03T21:24:00.893Z",
+			"wm-id": "59dbb3d7b506",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "syndication",
+			"content": {
+				"text": "but you can go with www.zachleat.com/web/snow-fall/ if you want — it’s still there"
+			},
+			"syndication-reply": true
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Sergey Chernyshev",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:gs6cjxjo2rypalnyqta6cp4c/bafkreifcvhpzlmu4al5eytgg2ppgooupv5n45fad4x25mulxil3pyfvrn4",
+				"url": "https://bsky.app/profile/sergeyche.dev"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:gs6cjxjo2rypalnyqta6cp4c",
+			"published": null,
+			"wm-received": "2026-12-04T00:36:22.739Z",
+			"wm-id": "17561cecc8ad",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:gs6cjxjo2rypalnyqta6cp4c",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Sergio",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:kgrbnhf2bdyk2nbwf44xcxpc/bafkreibermu5o6cwinqkwavjne2lh7w2gunbzcugsefvfyd2mnranrf23m",
+				"url": "https://bsky.app/profile/sergio1984.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:kgrbnhf2bdyk2nbwf44xcxpc",
+			"published": null,
+			"wm-received": "2026-12-03T22:17:27.726Z",
+			"wm-id": "2ab26134b69e",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:kgrbnhf2bdyk2nbwf44xcxpc",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Jimpogo",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:wn3bbjd5hkygt53v3us576rp/bafkreieplxssrc5hnmsyfh2is36h2zsfdcct53w36jxvw44mdauvbeurri",
+				"url": "https://bsky.app/profile/jimpogo.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:wn3bbjd5hkygt53v3us576rp",
+			"published": null,
+			"wm-received": "2026-12-03T21:47:29.815Z",
+			"wm-id": "2263d629ec06",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:wn3bbjd5hkygt53v3us576rp",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Nilesh Prajapati",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:wsvbkey2oifwfbsjbwigre7x/bafkreih5fynek6znpm3n5dkvcltnxmmza4hfp4p7cvcmdfza6qttzmnzpq",
+				"url": "https://bsky.app/profile/nileshprajapati.com"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:wsvbkey2oifwfbsjbwigre7x",
+			"published": null,
+			"wm-received": "2026-12-03T21:33:57.052Z",
+			"wm-id": "d2dbd0eb2e44",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:wsvbkey2oifwfbsjbwigre7x",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Sergey Chernyshev",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:gs6cjxjo2rypalnyqta6cp4c/bafkreifcvhpzlmu4al5eytgg2ppgooupv5n45fad4x25mulxil3pyfvrn4",
+				"url": "https://bsky.app/profile/sergeyche.dev"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#reposted_by_did:plc:gs6cjxjo2rypalnyqta6cp4c",
+			"published": null,
+			"wm-received": "2026-12-03T21:24:00.893Z",
+			"wm-id": "735ab246b8c1",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#reposted_by_did:plc:gs6cjxjo2rypalnyqta6cp4c",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "repost-of"
 		}
 	],
 	"https://fediverse.zachleat.com/@zachleat/113940226446630648": [
@@ -16915,13 +17265,45 @@
 			"type": "entry",
 			"author": {
 				"type": "card",
+				"name": "Seth Falco",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/115/354/366/814/918/018/original/1359b246b9f893c3.png",
+				"url": "https://fosstodon.org/@sethi"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-115354366814918018",
+			"published": null,
+			"wm-received": "2026-12-01T02:15:19.000Z",
+			"wm-id": "1de27fd70983",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-115354366814918018",
+			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Jesse VanDerPol",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/382/887/128/558/555/original/67d5ca97b4fbe24a.png",
+				"url": "https://mastodon.social/@jmvanderpol"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109382887128558555",
+			"published": null,
+			"wm-received": "2026-12-01T01:52:00.000Z",
+			"wm-id": "5a46603da5e8",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109382887128558555",
+			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
 				"name": "Jonathan Yu",
 				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/690/794/724/729/924/original/b78eb818922f60ba.jpeg",
 				"url": "https://mastodon.social/@jawnsy"
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109690794724729924",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-30T15:10:58.000Z",
 			"wm-id": "4a003bddd54c",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109690794724729924",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -16937,7 +17319,7 @@
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-112791058416091852",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-30T14:43:53.000Z",
 			"wm-id": "32959f571949",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-112791058416091852",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -16953,7 +17335,7 @@
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-114462458106382447",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-25T11:14:39.000Z",
 			"wm-id": "cf46c16d86d0",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-114462458106382447",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -16969,7 +17351,7 @@
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109377519664117644",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-25T08:04:36.000Z",
 			"wm-id": "621b9b76107a",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109377519664117644",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -16985,7 +17367,7 @@
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109536717152658496",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-25T04:11:19.000Z",
 			"wm-id": "dfd646dcc869",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109536717152658496",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -17001,7 +17383,7 @@
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-116104823528614977",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-25T01:27:23.000Z",
 			"wm-id": "dc9172625545",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-116104823528614977",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -17012,12 +17394,12 @@
 			"author": {
 				"type": "card",
 				"name": "Simon Cox :SEO:",
-				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/352/939/518/629/968/original/1bbc844e22696bee.png",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/352/939/518/629/968/original/a158608258b60aba.png",
 				"url": "https://seocommunity.social/@simoncox"
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109352939518629968",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-24T23:13:49.000Z",
 			"wm-id": "61c6773d6921",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109352939518629968",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -17033,7 +17415,7 @@
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109296269911252050",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-24T21:48:23.000Z",
 			"wm-id": "1aeb07564018",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-109296269911252050",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -17092,7 +17474,7 @@
 			"author": {
 				"type": "card",
 				"name": "Hana from Gaza🇵🇸🍉",
-				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/117/022/206/834/057/760/original/851a858edefdc028.jpg",
+				"photo": "https://fediverse.zachleat.com/avatars/original/missing.png",
 				"url": "https://mastodon.social/@hanafamily1234"
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#favorited-by-117022206834057760",
@@ -17171,13 +17553,29 @@
 			"type": "entry",
 			"author": {
 				"type": "card",
+				"name": "Daniel Schildt",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/110/802/145/113/597/250/original/24ace06b002ec96e.png",
+				"url": "https://mementomori.social/@autiomaa"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-110802145113597250",
+			"published": null,
+			"wm-received": "2026-12-02T11:40:43.000Z",
+			"wm-id": "c939c9e1ba71",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-110802145113597250",
+			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
+			"wm-property": "repost-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
 				"name": "mokobien",
 				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/110/065/232/600/845/649/original/6888f754d1a94e29.jpg",
 				"url": "https://mamot.fr/@mokobien"
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-110065232600845649",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-30T15:10:58.000Z",
 			"wm-id": "efcdb347ac17",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-110065232600845649",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -17193,25 +17591,9 @@
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-109286461031266152",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-30T14:43:54.000Z",
 			"wm-id": "c3bb5cf188f1",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-109286461031266152",
-			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
-			"wm-property": "repost-of"
-		},
-		{
-			"type": "entry",
-			"author": {
-				"type": "card",
-				"name": "🍩 Stvn Hrlnd (He/Him)",
-				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/112/002/649/994/158/030/original/b1567938605566c1.jpg",
-				"url": "https://umbracocommunity.social/@stvnhrlnd"
-			},
-			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-112002649994158030",
-			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
-			"wm-id": "3da6dce1921a",
-			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-112002649994158030",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
 			"wm-property": "repost-of"
 		},
@@ -17225,7 +17607,7 @@
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-109430998101369980",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-25T10:06:27.000Z",
 			"wm-id": "c553b8f69d0b",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-109430998101369980",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -17241,7 +17623,7 @@
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-109301136001410553",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-25T07:37:23.000Z",
 			"wm-id": "ce41a1dca87e",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-109301136001410553",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -17252,12 +17634,12 @@
 			"author": {
 				"type": "card",
 				"name": "Simon Cox :SEO:",
-				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/352/939/518/629/968/original/1bbc844e22696bee.png",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/352/939/518/629/968/original/a158608258b60aba.png",
 				"url": "https://seocommunity.social/@simoncox"
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-109352939518629968",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-24T23:13:52.000Z",
 			"wm-id": "970145ebaa90",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-109352939518629968",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -17273,7 +17655,7 @@
 			},
 			"url": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-117673766582608088",
 			"published": null,
-			"wm-received": "2026-11-24T18:02:46.975Z",
+			"wm-received": "2026-11-24T22:47:20.000Z",
 			"wm-id": "89b06edbd6c3",
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-117673766582608088",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
@@ -17374,6 +17756,507 @@
 			"wm-source": "https://fediverse.zachleat.com/@zachleat/117672730098197843#reblogged-by-109296532030251522",
 			"wm-target": "https://www.zachleat.com/web/npm-audit-report/",
 			"wm-property": "repost-of"
+		}
+	],
+	"https://fediverse.zachleat.com/@zachleat/117724472018817916": [
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Zach Leatherman",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/accounts/avatars/109/286/461/031/266/152/original/dc489c3746a44e00.png",
+				"url": "https://fediverse.zachleat.com/@zachleat"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724472018817916",
+			"published": "2026-12-03T21:21:26.029Z",
+			"wm-received": "2026-12-03T21:21:26.029Z",
+			"wm-id": "9a0b0b71d20e",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724472018817916",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "syndication",
+			"content": {
+				"text": "In lieu of the traditional <snow-fall>, this year on my website I decided to go with its sister component <icon-fall> and <i class=\"fa-regular fa-snowflake\"></i>:\n\nhttps://www.zachleat.com/web/icon-fall/"
+			}
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "CJ Dunn",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/306/994/136/405/609/original/0773e18cb7e16900.jpeg",
+				"url": "https://mastodon.social/@cjtype"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109306994136405609",
+			"published": null,
+			"wm-received": "2026-12-03T21:21:26.029Z",
+			"wm-id": "bfdd55576d79",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109306994136405609",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Simon Cox :SEO:",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/352/939/518/629/968/original/a158608258b60aba.png",
+				"url": "https://seocommunity.social/@simoncox"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109352939518629968",
+			"published": null,
+			"wm-received": "2026-12-03T21:21:26.029Z",
+			"wm-id": "5505655dc9a5",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109352939518629968",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Anneke",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/327/067/926/556/222/original/b9eb30d5936cae0c.jpeg",
+				"url": "https://front-end.social/@Anneke"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109327067926556222",
+			"published": null,
+			"wm-received": "2026-12-03T21:21:26.029Z",
+			"wm-id": "6e265711704d",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109327067926556222",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Jessica",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/292/535/240/218/886/original/ec1f18e36e864bb6.jpg",
+				"url": "https://mastodon.social/@codacode"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109292535240218886",
+			"published": null,
+			"wm-received": "2026-12-03T21:21:26.029Z",
+			"wm-id": "484ad467e9df",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109292535240218886",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Jean Pierre Kolb",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/779/197/194/734/817/original/671ed72e3150a069.png",
+				"url": "https://mastodon.social/@JPKCom"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109779197194734817",
+			"published": null,
+			"wm-received": "2026-12-03T21:21:26.029Z",
+			"wm-id": "39f2a4dc02a4",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109779197194734817",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Fynn Ellie Becker",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/289/744/030/118/387/original/32d2e8d7c2de2a8e.jpg",
+				"url": "https://mastodon.social/@mvsde"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109289744030118387",
+			"published": null,
+			"wm-received": "2026-12-03T21:21:26.029Z",
+			"wm-id": "2a5ae7851014",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-109289744030118387",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Stedi 🎸🎼🐦🚴",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/110/829/886/393/644/385/original/fdebf260a64a397c.jpg",
+				"url": "https://mementomori.social/@stedi"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-110829886393644385",
+			"published": null,
+			"wm-received": "2026-12-03T21:21:26.029Z",
+			"wm-id": "2c48a32dadde",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724472018817916#favorited-by-110829886393644385",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Bob Monsour",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/383/215/820/991/530/original/40e304ac671b1755.png",
+				"url": "https://indieweb.social/@bobmonsour"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724472018817916#reblogged-by-109383215820991530",
+			"published": null,
+			"wm-received": "2026-12-03T21:21:26.029Z",
+			"wm-id": "8a3aca0c1c8f",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724472018817916#reblogged-by-109383215820991530",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "repost-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Jean Pierre Kolb",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/779/197/194/734/817/original/671ed72e3150a069.png",
+				"url": "https://mastodon.social/@JPKCom"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724472018817916#reblogged-by-109779197194734817",
+			"published": null,
+			"wm-received": "2026-12-03T21:21:26.029Z",
+			"wm-id": "4fe7f3660f0c",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724472018817916#reblogged-by-109779197194734817",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "repost-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Zach Leatherman",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/accounts/avatars/109/286/461/031/266/152/original/dc489c3746a44e00.png",
+				"url": "https://fediverse.zachleat.com/@zachleat"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754",
+			"published": "2026-12-03T21:24:44.424Z",
+			"wm-received": "2026-12-03T21:24:44.424Z",
+			"wm-id": "da3374b19a42",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724485020895754",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "in-reply-to",
+			"content": {
+				"text": "https://www.zachleat.com/web/snow-fall/ is the original!"
+			},
+			"visibility": "public"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Bob Monsour",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/383/215/820/991/530/original/40e304ac671b1755.png",
+				"url": "https://indieweb.social/@bobmonsour"
+			},
+			"url": "https://indieweb.social/@bobmonsour/117724481126568484",
+			"published": "2026-12-03T21:23:45.000Z",
+			"wm-received": "2026-12-03T21:23:45.000Z",
+			"wm-id": "60e9c5e48714",
+			"wm-source": "https://indieweb.social/@bobmonsour/117724481126568484",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "in-reply-to",
+			"content": {
+				"text": "@zachleat Love it!"
+			},
+			"visibility": "public",
+			"mentions": [
+				{
+					"acct": "zachleat",
+					"url": "https://fediverse.zachleat.com/@zachleat"
+				}
+			]
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Zach Leatherman",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/accounts/avatars/109/286/461/031/266/152/original/dc489c3746a44e00.png",
+				"url": "https://fediverse.zachleat.com/@zachleat"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724483850924769",
+			"published": "2026-12-03T21:24:26.572Z",
+			"wm-received": "2026-12-03T21:24:26.572Z",
+			"wm-id": "27556c772de7",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724483850924769",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "in-reply-to",
+			"content": {
+				"text": "@bobmonsour thanks Bob!!"
+			},
+			"in-reply-to": "https://indieweb.social/@bobmonsour/117724481126568484",
+			"visibility": "public",
+			"mentions": [
+				{
+					"acct": "bobmonsour@indieweb.social",
+					"url": "https://indieweb.social/@bobmonsour"
+				}
+			]
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "iamdtms",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/825/170/295/400/220/original/b26e988d515a3399.jpg",
+				"url": "https://mas.to/@iamdtms"
+			},
+			"url": "https://mas.to/@iamdtms/117724560764565350",
+			"published": "2026-12-03T21:44:00.000Z",
+			"wm-received": "2026-12-03T21:44:00.000Z",
+			"wm-id": "b04ea72e05e4",
+			"wm-source": "https://mas.to/@iamdtms/117724560764565350",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "in-reply-to",
+			"content": {
+				"text": "@zachleat It reminds me to the  army days in 2025..."
+			},
+			"in-reply-to": "https://fediverse.zachleat.com/@zachleat/117724485020895754",
+			"visibility": "public",
+			"mentions": [
+				{
+					"acct": "zachleat",
+					"url": "https://fediverse.zachleat.com/@zachleat"
+				}
+			]
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Zach Leatherman",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/accounts/avatars/109/286/461/031/266/152/original/dc489c3746a44e00.png",
+				"url": "https://fediverse.zachleat.com/@zachleat"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724629176983572",
+			"published": "2026-12-03T22:01:24.072Z",
+			"wm-received": "2026-12-03T22:01:24.072Z",
+			"wm-id": "966636a3550c",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724629176983572",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "in-reply-to",
+			"content": {
+				"text": "@iamdtms is this good or bad 🫣"
+			},
+			"in-reply-to": "https://mas.to/@iamdtms/117724560764565350",
+			"visibility": "public",
+			"mentions": [
+				{
+					"acct": "iamdtms@mas.to",
+					"url": "https://mas.to/@iamdtms"
+				}
+			]
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "iamdtms",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/825/170/295/400/220/original/b26e988d515a3399.jpg",
+				"url": "https://mas.to/@iamdtms"
+			},
+			"url": "https://mas.to/@iamdtms/117724657304848431",
+			"published": "2026-12-03T22:08:33.000Z",
+			"wm-received": "2026-12-03T22:08:33.000Z",
+			"wm-id": "02573975f699",
+			"wm-source": "https://mas.to/@iamdtms/117724657304848431",
+			"wm-target": "https://www.zachleat.com/web/icon-fall/",
+			"wm-property": "in-reply-to",
+			"content": {
+				"text": "@zachleat it is good! a familiar route 😎"
+			},
+			"in-reply-to": "https://fediverse.zachleat.com/@zachleat/117724629176983572",
+			"visibility": "public",
+			"mentions": [
+				{
+					"acct": "zachleat",
+					"url": "https://fediverse.zachleat.com/@zachleat"
+				}
+			]
+		}
+	],
+	"https://fediverse.zachleat.com/@zachleat/117724485020895754": [
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Zach Leatherman",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/accounts/avatars/109/286/461/031/266/152/original/dc489c3746a44e00.png",
+				"url": "https://fediverse.zachleat.com/@zachleat"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754",
+			"published": "2026-12-03T21:24:44.424Z",
+			"wm-received": "2026-12-03T21:24:44.424Z",
+			"wm-id": "20e6c0b11651",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724485020895754",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "syndication",
+			"content": {
+				"text": "https://www.zachleat.com/web/snow-fall/ is the original!"
+			},
+			"syndication-reply": true
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "CJ Dunn",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/306/994/136/405/609/original/0773e18cb7e16900.jpeg",
+				"url": "https://mastodon.social/@cjtype"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109306994136405609",
+			"published": null,
+			"wm-received": "2026-12-03T21:24:44.424Z",
+			"wm-id": "9e81f5be4967",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109306994136405609",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Simon Cox :SEO:",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/352/939/518/629/968/original/a158608258b60aba.png",
+				"url": "https://seocommunity.social/@simoncox"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109352939518629968",
+			"published": null,
+			"wm-received": "2026-12-03T21:24:44.424Z",
+			"wm-id": "148c81764d13",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109352939518629968",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Reinhard - wissen Sie",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/295/407/383/393/351/original/a10237408ca2f005.png",
+				"url": "https://mastodon.social/@Machtweb"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109295407383393351",
+			"published": null,
+			"wm-received": "2026-12-03T21:24:44.424Z",
+			"wm-id": "cbc1576b346a",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109295407383393351",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Brantley Harris",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/395/010/643/324/801/original/df82a992afce0684.jpg",
+				"url": "https://fosstodon.org/@deadwisdom"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109395010643324801",
+			"published": null,
+			"wm-received": "2026-12-03T21:24:44.424Z",
+			"wm-id": "15b0d186e23b",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109395010643324801",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "iamdtms",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/825/170/295/400/220/original/b26e988d515a3399.jpg",
+				"url": "https://mas.to/@iamdtms"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754#reblogged-by-109825170295400220",
+			"published": null,
+			"wm-received": "2026-12-03T21:24:44.424Z",
+			"wm-id": "b94ac6432b70",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724485020895754#reblogged-by-109825170295400220",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "repost-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "iamdtms",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/825/170/295/400/220/original/b26e988d515a3399.jpg",
+				"url": "https://mas.to/@iamdtms"
+			},
+			"url": "https://mas.to/@iamdtms/117724560764565350",
+			"published": "2026-12-03T21:44:00.000Z",
+			"wm-received": "2026-12-03T21:44:00.000Z",
+			"wm-id": "1c6917e9b6c9",
+			"wm-source": "https://mas.to/@iamdtms/117724560764565350",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "in-reply-to",
+			"content": {
+				"text": "@zachleat It reminds me to the  army days in 2025..."
+			},
+			"visibility": "public",
+			"mentions": [
+				{
+					"acct": "zachleat",
+					"url": "https://fediverse.zachleat.com/@zachleat"
+				}
+			]
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Zach Leatherman",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/accounts/avatars/109/286/461/031/266/152/original/dc489c3746a44e00.png",
+				"url": "https://fediverse.zachleat.com/@zachleat"
+			},
+			"url": "https://fediverse.zachleat.com/@zachleat/117724629176983572",
+			"published": "2026-12-03T22:01:24.072Z",
+			"wm-received": "2026-12-03T22:01:24.072Z",
+			"wm-id": "08b90edd6920",
+			"wm-source": "https://fediverse.zachleat.com/@zachleat/117724629176983572",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "in-reply-to",
+			"content": {
+				"text": "@iamdtms is this good or bad 🫣"
+			},
+			"in-reply-to": "https://mas.to/@iamdtms/117724560764565350",
+			"visibility": "public",
+			"mentions": [
+				{
+					"acct": "iamdtms@mas.to",
+					"url": "https://mas.to/@iamdtms"
+				}
+			]
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "iamdtms",
+				"photo": "https://cdn.masto.host/fediversezachleatcom/cache/accounts/avatars/109/825/170/295/400/220/original/b26e988d515a3399.jpg",
+				"url": "https://mas.to/@iamdtms"
+			},
+			"url": "https://mas.to/@iamdtms/117724657304848431",
+			"published": "2026-12-03T22:08:33.000Z",
+			"wm-received": "2026-12-03T22:08:33.000Z",
+			"wm-id": "d79d01d1d5a3",
+			"wm-source": "https://mas.to/@iamdtms/117724657304848431",
+			"wm-target": "https://www.zachleat.com/web/snow-fall/",
+			"wm-property": "in-reply-to",
+			"content": {
+				"text": "@zachleat it is good! a familiar route 😎"
+			},
+			"in-reply-to": "https://fediverse.zachleat.com/@zachleat/117724629176983572",
+			"visibility": "public",
+			"mentions": [
+				{
+					"acct": "zachleat",
+					"url": "https://fediverse.zachleat.com/@zachleat"
+				}
+			]
 		}
 	]
 }
