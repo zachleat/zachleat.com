@@ -1501,6 +1501,38 @@
 			"source": "https://brid.gy/comment/mastodon/@zachleat@fediverse.zachleat.com/115777023160887617/115777023160887617",
 			"target": "https://www.zachleat.com/web/snow-fall/",
 			"via": "webmention"
+		},
+		{
+			"id": 2060375,
+			"parentId": 0,
+			"url": "https://mas.to/@iamdtms/117724560764565350",
+			"author": {
+				"name": "iamdtms",
+				"url": "https://mas.to/@iamdtms",
+				"avatarUrl": "https://avatars.webmention.io/cdn.masto.host/1ba92eebe7bca285c91c68a0f73d899b41363a090bd02f1314c3bb5aea99cd42.jpg"
+			},
+			"date": "2026-12-03T21:44:00.000Z",
+			"content": "<p><span class=\"h-card\"><a href=\"https://fediverse.zachleat.com/@zachleat\" class=\"u-url\">@<span>zachleat</span></a></span> It reminds me to the  army days in 2025...</p>",
+			"type": "reply",
+			"source": "https://brid.gy/comment/mastodon/@zachleat@fediverse.zachleat.com/117724485020895754/117724560789738306",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2060376,
+			"parentId": 0,
+			"url": "https://fediverse.zachleat.com/@zachleat/117724629176983572",
+			"author": {
+				"name": "Zach Leatherman",
+				"url": "https://fediverse.zachleat.com/@zachleat",
+				"avatarUrl": "https://avatars.webmention.io/cdn.masto.host/14ce4eedb6fa8c93ac6e7e3bb2fe381ed3e096f00f61e664def82c368d89c1d7.png"
+			},
+			"date": "2026-12-03T22:01:24.000Z",
+			"content": "<p><span class=\"h-card\"><a href=\"https://mas.to/@iamdtms\" class=\"u-url\">@<span>iamdtms</span></a></span> is this good or bad 🫣</p>",
+			"type": "reply",
+			"source": "https://brid.gy/comment/mastodon/@zachleat@fediverse.zachleat.com/117724485020895754/117724629176983572",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
 		}
 	],
 	"likes": [
@@ -3474,6 +3506,110 @@
 			"source": "https://brid.gy/like/bluesky/did:plc:xpchjovbk6sxl3bv74z7cs54/at%253A%252F%252Fdid%253Aplc%253Axpchjovbk6sxl3bv74z7cs54%252Fapp.bsky.feed.post%252F3m7amsosrbx27/did%253Aplc%253Aydqzin7kctnatbefaxcp6f7s",
 			"target": "https://www.zachleat.com/web/snow-fall/",
 			"via": "webmention"
+		},
+		{
+			"id": 2060228,
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:wsvbkey2oifwfbsjbwigre7x",
+			"date": "2026-12-03T21:43:56.000Z",
+			"author": {
+				"name": "Nilesh Prajapati",
+				"url": "https://bsky.app/profile/nileshprajapati.com",
+				"avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:wsvbkey2oifwfbsjbwigre7x/bafkreih5fynek6znpm3n5dkvcltnxmmza4hfp4p7cvcmdfza6qttzmnzpq"
+			},
+			"source": "https://brid.gy/like/bluesky/did:plc:xpchjovbk6sxl3bv74z7cs54/at%253A%252F%252Fdid%253Aplc%253Axpchjovbk6sxl3bv74z7cs54%252Fapp.bsky.feed.post%252F3n3s7kgty522a/did%253Aplc%253Awsvbkey2oifwfbsjbwigre7x",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2060377,
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109395010643324801",
+			"date": "2026-12-03T22:14:10.000Z",
+			"author": {
+				"name": "Brantley Harris",
+				"url": "https://fosstodon.org/@deadwisdom",
+				"avatarUrl": "https://avatars.webmention.io/cdn.masto.host/32743710c40dc2820e1eeff1df902006fbd9e4e5d629e0729462c56a62268d07.jpg"
+			},
+			"source": "https://brid.gy/like/mastodon/@zachleat@fediverse.zachleat.com/117724485020895754/109395010643324801",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2060383,
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:kgrbnhf2bdyk2nbwf44xcxpc",
+			"date": "2026-12-03T22:19:16.000Z",
+			"author": {
+				"name": "Sergio",
+				"url": "https://bsky.app/profile/sergio1984.bsky.social",
+				"avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:kgrbnhf2bdyk2nbwf44xcxpc/bafkreibermu5o6cwinqkwavjne2lh7w2gunbzcugsefvfyd2mnranrf23m"
+			},
+			"source": "https://brid.gy/like/bluesky/did:plc:xpchjovbk6sxl3bv74z7cs54/at%253A%252F%252Fdid%253Aplc%253Axpchjovbk6sxl3bv74z7cs54%252Fapp.bsky.feed.post%252F3n3s7kgty522a/did%253Aplc%253Akgrbnhf2bdyk2nbwf44xcxpc",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2060387,
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:wn3bbjd5hkygt53v3us576rp",
+			"date": "2026-12-03T22:19:46.000Z",
+			"author": {
+				"name": "Jimpogo",
+				"url": "https://bsky.app/profile/jimpogo.bsky.social",
+				"avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:wn3bbjd5hkygt53v3us576rp/bafkreieplxssrc5hnmsyfh2is36h2zsfdcct53w36jxvw44mdauvbeurri"
+			},
+			"source": "https://brid.gy/like/bluesky/did:plc:xpchjovbk6sxl3bv74z7cs54/at%253A%252F%252Fdid%253Aplc%253Axpchjovbk6sxl3bv74z7cs54%252Fapp.bsky.feed.post%252F3n3s7kgty522a/did%253Aplc%253Awn3bbjd5hkygt53v3us576rp",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2060388,
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109295407383393351",
+			"date": "2026-12-03T22:40:31.000Z",
+			"author": {
+				"name": "Reinhard - wissen Sie",
+				"url": "https://mastodon.social/@Machtweb",
+				"avatarUrl": "https://avatars.webmention.io/cdn.masto.host/ec65720132446ab1872e1e0b266eb55ec029c349c46762b269c2b9c72a91ecf9.png"
+			},
+			"source": "https://brid.gy/like/mastodon/@zachleat@fediverse.zachleat.com/117724485020895754/109295407383393351",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2060413,
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#liked_by_did:plc:gs6cjxjo2rypalnyqta6cp4c",
+			"date": "2026-12-04T00:41:05.000Z",
+			"author": {
+				"name": "Sergey Chernyshev",
+				"url": "https://bsky.app/profile/sergeyche.dev",
+				"avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:gs6cjxjo2rypalnyqta6cp4c/bafkreifcvhpzlmu4al5eytgg2ppgooupv5n45fad4x25mulxil3pyfvrn4"
+			},
+			"source": "https://brid.gy/like/bluesky/did:plc:xpchjovbk6sxl3bv74z7cs54/at%253A%252F%252Fdid%253Aplc%253Axpchjovbk6sxl3bv74z7cs54%252Fapp.bsky.feed.post%252F3n3s7kgty522a/did%253Aplc%253Ags6cjxjo2rypalnyqta6cp4c",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2060424,
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109352939518629968",
+			"date": "2026-12-04T01:50:06.000Z",
+			"author": {
+				"name": "Simon Cox :SEO:",
+				"url": "https://seocommunity.social/@simoncox",
+				"avatarUrl": "https://avatars.webmention.io/cdn.masto.host/a0d71ae2636ad98b73aeb89633b16bb360fdd3ec9d3dc4c0ac854da8c2391ef5.png"
+			},
+			"source": "https://brid.gy/like/mastodon/@zachleat@fediverse.zachleat.com/117724485020895754/109352939518629968",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2060428,
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754#favorited-by-109306994136405609",
+			"date": "2026-12-04T02:16:55.000Z",
+			"author": {
+				"name": "CJ Dunn",
+				"url": "https://mastodon.social/@cjtype",
+				"avatarUrl": "https://avatars.webmention.io/cdn.masto.host/87626cfaff3822fc7a792b72f26d66dee7c2623ba5485200c84f0e6945872c7c.jpg"
+			},
+			"source": "https://brid.gy/like/mastodon/@zachleat@fediverse.zachleat.com/117724485020895754/109306994136405609",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
 		}
 	],
 	"reposts": [
@@ -4280,6 +4416,32 @@
 				"avatarUrl": "https://avatars.webmention.io/cdn.masto.host/47bd56307e7ba05ad2c0bf069a7b9788468afc7cd967d96ef130f1d5c6d52cf9.jpg"
 			},
 			"source": "https://brid.gy/repost/mastodon/@zachleat@fediverse.zachleat.com/115667270836180910/110655682866815739",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2060378,
+			"url": "https://fediverse.zachleat.com/@zachleat/117724485020895754#reblogged-by-109825170295400220",
+			"date": "2026-12-03T22:14:10.000Z",
+			"author": {
+				"name": "iamdtms",
+				"url": "https://mas.to/@iamdtms",
+				"avatarUrl": "https://avatars.webmention.io/cdn.masto.host/1ba92eebe7bca285c91c68a0f73d899b41363a090bd02f1314c3bb5aea99cd42.jpg"
+			},
+			"source": "https://brid.gy/repost/mastodon/@zachleat@fediverse.zachleat.com/117724485020895754/109825170295400220",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2060414,
+			"url": "https://bsky.app/profile/zachleat.com/post/3n3s7kgty522a#reposted_by_did:plc:gs6cjxjo2rypalnyqta6cp4c",
+			"date": "2026-12-04T00:41:05.000Z",
+			"author": {
+				"name": "Sergey Chernyshev",
+				"url": "https://bsky.app/profile/sergeyche.dev",
+				"avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:gs6cjxjo2rypalnyqta6cp4c/bafkreifcvhpzlmu4al5eytgg2ppgooupv5n45fad4x25mulxil3pyfvrn4"
+			},
+			"source": "https://brid.gy/repost/bluesky/did:plc:xpchjovbk6sxl3bv74z7cs54/at%253A%252F%252Fdid%253Aplc%253Axpchjovbk6sxl3bv74z7cs54%252Fapp.bsky.feed.post%252F3n3s7kgty522a/did%253Aplc%253Ags6cjxjo2rypalnyqta6cp4c",
 			"target": "https://www.zachleat.com/web/snow-fall/",
 			"via": "webmention"
 		}
