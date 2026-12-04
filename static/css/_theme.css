@@ -2938,7 +2938,8 @@ select[data-filter-key]:focus-visible {
 /* the graph takes what the start and end labels leave */
 .tiny-trend .tiny-trend-points {
 	flex: 1;
-	min-width: 0;
+	/* a floor for the 100%-wide img, which Firefox otherwise collapses to 0 in a shrink-to-fit container */
+	min-width: 64px;
 	/* the widest the projects table stretches one */
 	max-width: 120px;
 }

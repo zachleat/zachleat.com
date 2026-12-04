@@ -588,6 +588,27 @@ tocSelector: "main :is(h2)"
 {% endhighlight %}
 </div>
 
+<h2 id="charts">Charts</h2>
+
+<h3>Sparkline</h3>
+
+<div class="card card--demo">
+	<div class="spark">
+		<span>2007</span>
+		<div><img src="{% sparklineDataUri "1,3,2,5,4,8,6,3,7,9,5,4", 120, 30, '#94b388' %}" width="120" height="30" alt="Sparkline of example values" loading="lazy" decoding="async" class="spark-img" eleventy:ignore></div>
+		<span>2026</span>
+	</div>
+</div>
+
+<h3>Labeled Sparkline</h3>
+
+<div class="card card--demo">
+	<p>{% assign sparkRange = "120,340,280,900,410,220,650" | sparkLabels %}{% include "tiny-trend.html", counts: "120,340,280,900,410,220,650", range: sparkRange, label: "Downloads" %} Low and high mid-series</p>
+	<p>{% assign sparkRange = "1,2,3,5,8,13,21,34" | sparkLabels %}{% include "tiny-trend.html", counts: "1,2,3,5,8,13,21,34", range: sparkRange, label: "Stars" %} Start is the low, end is the high</p>
+	<p>{% assign sparkRange = "42000,38000,51000,12000,47000,46000" | sparkLabels %}{% include "tiny-trend.html", counts: "42000,38000,51000,12000,47000,46000", range: sparkRange, label: "Visitors" %} Compact numbers</p>
+	<p>{% assign sparkRange = "5,5,5,5" | sparkLabels %}{% include "tiny-trend.html", counts: "5,5,5,5", range: sparkRange, label: "Score" %} Flat</p>
+</div>
+
 <h2 id="other">Other components</h2>
 
 <h3>Health rating</h3>
@@ -606,15 +627,6 @@ tocSelector: "main :is(h2)"
 	<health-score score=".1"></health-score>
 	<health-score score="0"></health-score>
 </p>
-
-<h3>Labeled Sparkline</h3>
-
-<div class="card card--demo">
-	<p>{% assign sparkRange = "120,340,280,900,410,220,650" | sparkLabels %}{% include "tiny-trend.html", counts: "120,340,280,900,410,220,650", range: sparkRange, label: "Downloads" %} Low and high mid-series</p>
-	<p>{% assign sparkRange = "1,2,3,5,8,13,21,34" | sparkLabels %}{% include "tiny-trend.html", counts: "1,2,3,5,8,13,21,34", range: sparkRange, label: "Stars" %} Start is the low, end is the high</p>
-	<p>{% assign sparkRange = "42000,38000,51000,12000,47000,46000" | sparkLabels %}{% include "tiny-trend.html", counts: "42000,38000,51000,12000,47000,46000", range: sparkRange, label: "Visitors" %} Compact numbers</p>
-	<p>{% assign sparkRange = "5,5,5,5" | sparkLabels %}{% include "tiny-trend.html", counts: "5,5,5,5", range: sparkRange, label: "Score" %} Flat</p>
-</div>
 
 <h3>Table of Contents</h3>
 <p>Add <code>tocSidebar: true</code> to front matter (on by default for blog posts) to show a sticky table of contents in the sidebar. Use <code>tocSelector</code> to change which headings are included.</p>
