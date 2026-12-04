@@ -8,8 +8,6 @@ tags:
   - audio
 medialength: 75 min
 external_url: https://changelog.com/jsparty/325
-modules:
-  - "/static/js/fundraising-status.js"
 ---
 I was on the JS Party podcast to talk about the [push to make 11ty independent and sustainability in 2024](/web/independent-sustainable-11ty/)!
 
@@ -17,13 +15,6 @@ I was on the JS Party podcast to talk about the [push to make 11ty independent a
 
 I’ve been blown away by the response so far, y’all are amazing. At time of this post we’re currently at 56% of the goal.
 
-<a href="https://opencollective.com/11ty">
-	<fundraising-status min="0" max="6000" value="{{ eleventyFundraising.monthly.value }}" style="--fs-color: #e23c2f;">
-		{% icon "fab:eleventy" %}
-	</fundraising-status>
-</a>
-
-_(The above graph will update daily with the current status.)_
 
 ---
 

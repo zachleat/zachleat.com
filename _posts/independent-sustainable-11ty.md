@@ -2,8 +2,6 @@
 title: 'I Need Your Help to Make 11ty Fully Independent and Sustainable in 2024'
 date: 2024-05-21
 tags: eleventy
-modules:
-  - "/static/js/fundraising-status.js"
 ---
 <div class="callout callout-update">
 {% icon "fa:clock-rotate-left" %}
@@ -33,13 +31,7 @@ If you use 11ty at work, now is the time to get your company involved. To reinfo
 
 At time of writing, we had approximately `$2200` in monthly recurring contributions. Our fundraising goal is `$6000` (monthly).
 
-<a href="https://opencollective.com/11ty">
-	<fundraising-status min="0" max="6000" value="{{ eleventyFundraising.monthly.value }}" style="--fs-color: #e23c2f;">
-		{% icon "fab:eleventy" %}
-	</fundraising-status>
-</a>
-
-_The above chart updates daily with live data and we are currently {{ eleventyFundraising.monthly.value | times: 100 | divided_by: 6000 | round: 1 }}% to the goal: ${{ eleventyFundraising.monthly.value }} of $6000 USD._
+_When the campaign wound down we were 53.9% to the goal: $3235.75 of $6000 USD._
 
 If you have questions or want to have a discussion about this (very big) news, [please email me directly](mailto:zach@11ty.dev). Let’s work together!
 

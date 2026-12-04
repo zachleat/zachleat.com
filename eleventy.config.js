@@ -199,7 +199,6 @@ export default async function($config) {
 			[resolveModule("@zachleat/details-utils")]: `static/details-utils.js`,
 			[resolveModule("@zachleat/table-saw")]: `static/table-saw.js`,
 			[resolveModule("@zachleat/filter-container/filter-container.js")]: `static/filter-container.js`,
-			[resolveModule("@zachleat/fundraising-status/fundraising-status.js")]: `static/fundraising-status.js`,
 			[resolveModule("@aarongustafson/table-sortable/table-sortable.js")]: `static/table-sortable.js`,
 			[resolveModule("@zachleat/browser-window")]: `static/browser-window.js`,
 			[resolveModule("@zachleat/squirminal")]: `static/squirminal.js`,
