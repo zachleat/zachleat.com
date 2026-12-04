@@ -3,32 +3,18 @@ export function leftpad(str, length = 3) {
 	return (padding + str).slice(-1 * length);
 }
 
-/* Date utilities */
-const ONE_DAY = 24*60*60*1000;
-
-export function getEndDateFromWeekNumber(year, weekNumber) {
-	let startOfYear = new Date(year, 0 , 1);
-	let timeDiffMs = (weekNumber + 1) * 7 * ONE_DAY;
-	return new Date(startOfYear.getTime() + timeDiffMs - 1);
-}
-
-export function getDayOfYear(date) {
-	let startOfYear = new Date(date.getFullYear(), 0 , 1);
-	return Math.floor((date.getTime() - startOfYear.getTime()) / ONE_DAY);
-}
-
-export function getWeekOfYear(date) {
-	return Math.floor(getDayOfYear(date) / 7);
-}
-
-// Where a value first appears along a sparkline, as a 0–1 fraction of its width.
-function getPointPosition(counts, value) {
+// Where a value first appears along a sparkline (or the center of its bar), as a 0–1 fraction of its width.
+function getPointPosition(counts, value, isBar) {
 	let index = counts.indexOf(value);
+	if(isBar) {
+		return Math.round((index + .5) / counts.length * 1000) / 1000;
+	}
 	return counts.length > 1 ? Math.round(index / (counts.length - 1) * 1000) / 1000 : 0.5;
 }
 
-// A sparkline's low, high, start and end, with where each sits on the graph (for tiny-trend.html).
-export function getSparkLabels(counts = []) {
+// A sparkline's or bar chart's low, high, start and end, with where each sits on the graph (for tiny-trend.html).
+export function getSparkLabels(counts = [], chart = "line") {
+	let isBar = chart === "bar";
 	if(!counts.length) {
 		return null;
 	}
@@ -45,9 +31,10 @@ export function getSparkLabels(counts = []) {
 		max,
 		start,
 		end,
-		minX: getPointPosition(counts, min),
-		maxX: getPointPosition(counts, max),
-		minY: getY(min),
+		minX: getPointPosition(counts, min, isBar),
+		maxX: getPointPosition(counts, max, isBar),
+		// a bar's low label goes under the baseline, since the bar fills the space below its top
+		minY: isBar ? 0 : getY(min),
 		startY: getY(start),
 		endY: getY(end),
 	};

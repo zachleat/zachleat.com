@@ -1,5 +1,8 @@
 {%- comment %} a sparkline with its start and end level with their points, and its low and high over theirs
-unless the start or end already shows them. Takes `counts`, `range`, `label` (what the series measures) and an optional `imgClass` {% endcomment -%}
+unless the start or end already shows them. Takes `counts`, `range`, `label` (what the series measures) and an optional `imgClass`, `imgWidth`, `imgHeight`, `imgColor`, `chartType` ("bar", with a range from `sparkLabels: "bar"`) and `maxOnly` (labels just the high) {% endcomment -%}
+{%- assign tinyTrendWidth = imgWidth | default: 64 %}
+{%- assign tinyTrendHeight = imgHeight | default: 16 %}
+{%- assign tinyTrendColor = imgColor | default: "#aaa" %}
 {%- assign startLabel = range.start | renderNumber: "0a" %}
 {%- assign endLabel = range.end | renderNumber: "0a" %}
 {%- assign minLabel = range.min | renderNumber: "0a" %}
@@ -8,8 +11,9 @@ unless the start or end already shows them. Takes `counts`, `range`, `label` (wh
 {%- assign tinyTrendShowMax = true %}{% if maxLabel == startLabel or maxLabel == endLabel %}{% assign tinyTrendShowMax = false %}{% endif %}
 {%- comment %} values in the order they appear along the line {% endcomment -%}
 {%- capture tinyTrendAlt %}{{ label }}: start{% unless minLabel == maxLabel %}{% if minLabel == startLabel %} low{% elsif maxLabel == startLabel %} high{% endif %}{% endunless %} {{ startLabel }}{% if tinyTrendShowMin and range.minX < range.maxX %}, low {{ minLabel }}{% endif %}{% if tinyTrendShowMax %}, high {{ maxLabel }}{% endif %}{% if tinyTrendShowMin and range.minX >= range.maxX %}, low {{ minLabel }}{% endif %}, end{% unless minLabel == maxLabel %}{% if minLabel == endLabel %} low{% elsif maxLabel == endLabel %} high{% endif %}{% endunless %} {{ endLabel }}{% endcapture %}
-<span class="tiny-trend" data-start="{{ startLabel }}" data-end="{{ endLabel }}" style="--tiny-trend-start-y: {{ range.startY }}; --tiny-trend-end-y: {{ range.endY }}">
+{%- if maxOnly %}{% assign tinyTrendShowMin = false %}{% assign tinyTrendShowMax = true %}{% endif %}
+<span class="tiny-trend{% if chartType == "bar" %} tiny-trend--bar{% endif %}{% if maxOnly %} tiny-trend--max-only{% endif %}"{% unless maxOnly %} data-start="{{ startLabel }}" data-end="{{ endLabel }}"{% endunless %} style="--tiny-trend-start-y: {{ range.startY }}; --tiny-trend-end-y: {{ range.endY }}; --tiny-trend-height: {{ tinyTrendHeight }}px">
 	<span class="tiny-trend-points" style="--tiny-trend-min-x: {{ range.minX }}; --tiny-trend-max-x: {{ range.maxX }}; --tiny-trend-min-y: {{ range.minY }}">
 		{%- if tinyTrendShowMax %}<span class="tiny-trend-label tiny-trend-max" aria-hidden="true">{{ maxLabel }}</span>{% endif %}
-		<img src="{% sparklineDataUri counts, 64, 16, '#aaa', 1 %}" width="64" height="16" alt="{{ tinyTrendAlt }}" loading="lazy" decoding="async" class="{{ imgClass | default: "spark-img" }}" eleventy:ignore>
+		<img src="{% if chartType == "bar" %}{% barChartDataUri counts, tinyTrendWidth, tinyTrendHeight, tinyTrendColor %}{% else %}{% sparklineDataUri counts, tinyTrendWidth, tinyTrendHeight, tinyTrendColor, 1 %}{% endif %}" width="{{ tinyTrendWidth }}" height="{{ tinyTrendHeight }}" alt="{{ tinyTrendAlt }}" loading="lazy" decoding="async" class="{{ imgClass | default: "spark-img" }}" eleventy:ignore>
 		{%- if tinyTrendShowMin %}<span class="tiny-trend-label tiny-trend-min" aria-hidden="true">{{ minLabel }}</span>{% endif %}</span></span>

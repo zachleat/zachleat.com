@@ -22,7 +22,7 @@ import pluginCss from "./_11ty/cssPlugin.js";
 import pluginImageAvatar, { getIndieAvatarUrl } from "./_11ty/imageAvatarPlugin.js";
 import pluginWebmentions from "./_11ty/webmentionsPlugin.js";
 import pluginAnalytics from "./_11ty/analyticsPlugin.js";
-import { leftpad, getEndDateFromWeekNumber, getWeekOfYear, getSparkLabels } from "./_11ty/util.js";
+import { leftpad, getSparkLabels } from "./_11ty/util.js";
 import { getRecentNpmPublishes } from "./_11ty/npmPublishes.js";
 
 const JS_ENABLED = true;
@@ -296,7 +296,7 @@ export default async function($config) {
 		return count.size;
 	});
 
-	$config.addLiquidFilter("sparkLabels", values => getSparkLabels((typeof values === "string" ? values.split(",") : values).map(Number)));
+	$config.addLiquidFilter("sparkLabels", (values, chart) => getSparkLabels((typeof values === "string" ? values.split(",") : values).map(Number), chart));
 
 	$config.addLiquidFilter("renderNumber", function renderNumber(num, format = "0,0") {
 		return numeral(parseInt(num, 10)).format(format);
@@ -396,43 +396,34 @@ export default async function($config) {
 		}).length;
 	});
 
-	$config.addLiquidFilter("getWeeklyPostCountForYear", (posts, year) => {
-		let counts = {};
-		for(let week = 0; week < 52; week++) {
-			if(getEndDateFromWeekNumber(year, week).getTime() > Date.now()) {
-				continue;
+	$config.addLiquidFilter("getMonthlyPostCountForYear", (posts, year) => {
+		year = parseInt(year, 10);
+		let counts = [];
+		for(let month = 0; month < 12; month++) {
+			if((new Date(year, month, 1)).getTime() > Date.now()) {
+				break;
 			}
-			counts[week] = 0;
+			counts[month] = 0;
 		}
 		posts.forEach(function(post) {
 			let d = post.data.page.date;
-			if(d.getFullYear() !== parseInt(year, 10)) {
-				return;
-			}
-			let weekNo = getWeekOfYear(d);
-			if(weekNo in counts) {
-				counts[weekNo]++;
+			if(d.getFullYear() === year && d.getMonth() in counts) {
+				counts[d.getMonth()]++;
 			}
 		});
 
-		return Object.values(counts).join(",");
+		return counts.join(",");
 	});
 
-	$config.addLiquidFilter("getMonthlyPostCount", (posts, startYear = 2007) => {
-		let counts = {};
-		for(let year = startYear; year <= (new Date()).getFullYear(); year++) {
-			for(let month = 0; month < 12; month++) {
-				if((new Date(year, month, 1)).getTime() > Date.now()) {
-					continue;
-				}
-				counts[`${year}-${month}`] = 0;
-			}
-		}
+	$config.addLiquidFilter("getYearlyPostCount", (posts, startYear = 2007) => {
+		let counts = Array.from({ length: (new Date()).getFullYear() - startYear + 1 }, () => 0);
 		posts.forEach(function(post) {
-			let d = post.data.page.date;
-			counts[`${d.getFullYear()}-${d.getMonth()}`]++;
+			let index = post.data.page.date.getFullYear() - startYear;
+			if(index in counts) {
+				counts[index]++;
+			}
 		});
-		return Object.values(counts).join(",");
+		return counts.join(",");
 	});
 
 	$config.addLiquidFilter("hostnameFromUrl", (url) => {

@@ -609,6 +609,15 @@ tocSelector: "main :is(h2)"
 	<p>{% assign sparkRange = "5,5,5,5" | sparkLabels %}{% include "tiny-trend.html", counts: "5,5,5,5", range: sparkRange, label: "Score" %} Flat</p>
 </div>
 
+<h3>Labeled Bar Chart</h3>
+
+<div class="card card--demo">
+	<p>{% assign sparkRange = "1,4,3,7,2,5,4,6,3,2,5,0" | sparkLabels: "bar" %}{% include "tiny-trend.html", counts: "1,4,3,7,2,5,4,6,3,2,5,0", range: sparkRange, label: "Posts", imgWidth: 80, imgColor: "#94b388", chartType: "bar", maxOnly: true %} Posts per month</p>
+	<p>{% assign sparkRange = "2,3,5,4,6,8,7,9" | sparkLabels: "bar" %}{% include "tiny-trend.html", counts: "2,3,5,4,6,8,7,9", range: sparkRange, label: "Posts", imgWidth: 80, imgColor: "#94b388", chartType: "bar", maxOnly: true %} Rising</p>
+	<p>{% assign sparkRange = "3,0,4,9,2,0" | sparkLabels: "bar" %}{% include "tiny-trend.html", counts: "3,0,4,9,2,0", range: sparkRange, label: "Posts", imgWidth: 80, imgColor: "#94b388", chartType: "bar", maxOnly: true %} Empty months</p>
+	<p>{% assign sparkRange = "4,4,4,4" | sparkLabels: "bar" %}{% include "tiny-trend.html", counts: "4,4,4,4", range: sparkRange, label: "Posts", imgWidth: 80, imgColor: "#94b388", chartType: "bar", maxOnly: true %} Flat</p>
+</div>
+
 <h2 id="other">Other components</h2>
 
 <h3>Health rating</h3>

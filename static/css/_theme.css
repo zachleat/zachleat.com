@@ -1271,6 +1271,10 @@ table-saw :is(th, td) {
 .subhed-count {
 	color: var(--z-color-text-secondary);
 }
+/* the chart doesn't grow, so the count sits right beside it */
+.posts .spark > :has(img[src]) {
+	flex-grow: 0;
+}
 /* First visible year (no visible siblings before it) */
 .posts-year:not(.posts-year:not(.filter-category--hide, .filter-media--hide) ~ *) .subhed {
 	margin-top: 0;
@@ -2969,6 +2973,10 @@ select[data-filter-key]:focus-visible {
 	content: attr(data-end);
 	content: attr(data-end) / "";
 }
+.tiny-trend--max-only::before,
+.tiny-trend--max-only::after {
+	content: none;
+}
 .tiny-trend::before,
 .tiny-trend::after,
 .tiny-trend-min,
@@ -2987,6 +2995,10 @@ select[data-filter-key]:focus-visible {
 	/* shifting by the same fraction keeps an end label inside the line's edges */
 	inset-inline-start: calc(var(--x) * 100%);
 	translate: calc(var(--x) * -100%) 0;
+}
+/* centered over its bar, which sits inside the graph's edges where a line's end point doesn't */
+.tiny-trend--bar :is(.tiny-trend-min, .tiny-trend-max) {
+	translate: -50% 0;
 }
 .tiny-trend-max {
 	--x: var(--tiny-trend-max-x);
@@ -3023,11 +3035,29 @@ select[data-filter-key]:focus-visible {
 .posts .spark-img {
 	width: 6em;
 }
+/* the chart across the top, with its first and last years under its left and right edges */
 .rail .spark {
-	gap: .5em;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: .25em;
 	margin-top: 2em;
-	align-items: center;
-	justify-content: space-between;
+	max-width: 250px;
+}
+.rail .spark > :has(img[src]) {
+	grid-column: 1 / -1;
+	grid-row: 1;
+}
+.rail .spark > span:last-child {
+	justify-self: end;
+}
+/* fills the rail like the unlabeled graph did, and ends at the chart's bottom edge so the years sit right under it */
+.rail .tiny-trend {
+	display: flex;
+	margin-block: 0;
+	--tiny-trend-space-end: 0px;
+}
+.rail .tiny-trend-points {
+	max-width: none;
 }
 
 

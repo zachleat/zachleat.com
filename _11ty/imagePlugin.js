@@ -277,6 +277,27 @@ export default function(eleventyConfig) {
 
 		return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 	});
+
+	eleventyConfig.addShortcode("barChartDataUri", function barChart(values, width, height, color) {
+		if(typeof values === "string") {
+			values = values.split(",");
+		}
+		values = (values || []).map(Number);
+
+		let max = Math.max(0, ...values);
+		let barWidth = values.length ? width / values.length : 0;
+		// gaps would eat most of a bar narrower than 4 units, so dense charts draw as a solid histogram
+		let gap = barWidth >= 4 ? 1 : 0;
+		let bars = values.map((value, index) => {
+			// zero draws as a 1-unit line so empty periods still read as part of the chart
+			let barHeight = Math.max(max > 0 ? value / max * height : 0, 1);
+			let round = n => Math.round(n * 100) / 100;
+			return `<rect x="${round(index * barWidth + gap / 2)}" y="${round(height - barHeight)}" width="${round(Math.max(barWidth - gap, 0))}" height="${round(barHeight)}"/>`;
+		}).join("");
+
+		let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" fill="${color || "#000000"}">${bars}</svg>`;
+		return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+	});
 };
 
 export {

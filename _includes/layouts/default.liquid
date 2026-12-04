@@ -27,8 +27,8 @@ ba_kickstarter_url: https://www.kickstarter.com/projects/fontawesome/build-aweso
 
 				<a href="/web/" class="spark hide-singlecol">
 					<span>2007</span>
-					{%- capture sparklineHistoryValues %}{{ collections.posts | getMonthlyPostCount }}{% endcapture %}
-					<div><img src="{% sparklineDataUri sparklineHistoryValues, 120, 30, '#94b388' %}" width="120" height="30" alt="Sparkline representing frequency of posts written from 2007 to {{ currentYear }}" loading="lazy" decoding="async" class="spark-img" eleventy:ignore></div>
+					{%- capture sparklineHistoryValues %}{{ collections.posts | getYearlyPostCount }}{% endcapture %}
+					<div>{% assign sparklineHistoryRange = sparklineHistoryValues | sparkLabels: "bar" %}{% capture sparklineHistoryLabel %}Posts per year from 2007 to {{ currentYear }}{% endcapture %}{% include "tiny-trend.html", counts: sparklineHistoryValues, range: sparklineHistoryRange, label: sparklineHistoryLabel, imgWidth: 120, imgHeight: 20, imgColor: "#94b388", chartType: "bar", maxOnly: true %}</div>
 					<span>{{ currentYear }}</span>
 				</a>
 
