@@ -46,7 +46,7 @@
 			</div>
 			{%- assign siteStats = webmentions | webmentionsSiteStats: analytics, commentsCounts %}
 			{%- assign platformCounts = webmentions | webmentionsPlatformCounts: nil, siteStats.views %}
-			{% include "webmention-channels.liquid", channelsHeading: "By Channel" %}
+			{% include "webmention-channels.liquid", channelsHeading: "Totals By Channel" %}
 		</div>
 		{%- endif %}
 	{%- endif %}

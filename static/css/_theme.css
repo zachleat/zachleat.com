@@ -1774,7 +1774,7 @@ picture:has(> .z-avatar-squircle):hover,
 	--shadow-color: var(--z-color-shadow);
 	display: inline-flex;
 	align-items: center;
-	background-color: var(--z-color-bg-alt);
+	background-color: var(--z-color-badge-bg);
 	color: var(--z-color-text);
 	border: 1px solid var(--shadow-color);
 }
@@ -1782,8 +1782,7 @@ picture:has(> .z-avatar-squircle):hover,
 	--shadow-color: var(--z-color-shadow-strong);
 }
 .tags .tag:has(svg [href="#fas-fa-fire-flame-curved"]) {
-	--shadow-color: rgba(255, 153, 0, .5);
-	background-color: var(--z-color-badge-fire-bg);
+	--shadow-color: transparent;
 	color: var(--z-color-badge-fire-text);
 }
 .tags .tag:has(svg [href="#fas-fa-calculator"]) {
@@ -1829,39 +1828,19 @@ a[href].tag-inline:not(.tag-borderless),
 	align-items: center;
 	gap: 0;
 	padding: .25em 0.5em;
-	border: 1px solid;
-	border-radius: 0;
-}
-.tags .tag-social > :first-child {
-	border-top-left-radius: .5em;
-	border-bottom-left-radius: .5em;
-}
-.tags .tag-social > :last-child {
-	border-top-right-radius: .5em;
-	border-bottom-right-radius: .5em;
-}
-.tags .tag-social > :not(:first-child) {
-	border-inline-start: none;
-}
-.tags .tag-social > :not(:last-child) {
-	border-inline-end: none;
 }
 .tag-social--boost {
 	color: var(--z-color-badge-boost-text);
-	background-color: var(--z-color-badge-boost-bg);
 }
 .tag-social--like {
 	color: var(--z-color-badge-like-text);
-	background-color: var(--z-color-badge-like-bg);
 }
 .tag-social--view,
 .tag-social--media {
 	color: var(--z-color-badge-view-text);
-	background-color: var(--z-color-badge-view-bg);
 }
 .tag-social--reply {
 	color: var(--z-color-badge-reply-text);
-	background-color: var(--z-color-badge-reply-bg);
 }
 /* End social proof pill */
 
@@ -2590,49 +2569,24 @@ a[href].tag-inline:not(.tag-borderless),
 	.rail-stats .tag-social {
 		height: auto;
 	}
-	/* Page and site stats share columns so icons line up */
+	/* Overrides the inline-flex .tags so each subhed gets its own line */
 	.rail-stats-rows {
-		display: grid;
-		grid-template-columns: repeat(4, auto);
-		justify-content: start;
-		align-items: center;
-		gap: .25em 0;
+		display: block;
 		margin: 0;
 	}
-	/* Subgrid so video views can sit below page views without disturbing auto-placement */
 	.rail-stats-rows dd {
-		grid-column: 1 / -1;
-		display: grid;
-		grid-template-columns: subgrid;
-		align-items: center;
-		row-gap: 0;
 		margin: 0;
+		margin-block-end: .25em;
 	}
-	.rail-stats-rows .tag-social {
-		display: contents;
-	}
-	/* Label on its own line above its pills */
 	.rail-stats-rows dt {
-		grid-column: 1 / -1;
 		font-size: 0.75em; /* 12px /16 */
 		font-weight: 700;
 		text-transform: uppercase;
 		color: var(--z-color-text-secondary);
 	}
 	.rail-stats-rows .tag-social {
+		flex-wrap: wrap;
 		font-size: 0.6875em; /* 11px /16 */
-	}
-	.rail-stats-rows :is(.tag-social--view, .tag-social--boost, .tag-social--like, .tag-social--reply) { grid-row: 1; }
-	.rail-stats-rows .tag-social--view { grid-column: 1; }
-	.rail-stats-rows .tag-social--boost { grid-column: 2; }
-	.rail-stats-rows .tag-social--like { grid-column: 3; }
-	.rail-stats-rows .tag-social--reply { grid-column: 4; }
-	.rail-stats-rows .tag .tag-social--media {
-		grid-row: 2;
-		grid-column: 1;
-		margin-block-start: .25em;
-		border: 1px solid;
-		border-radius: .5em;
 	}
 	.rail-stats-rows .tag-social--media:empty {
 		display: none;

@@ -272,10 +272,6 @@ details.static-comments-empty > summary::-webkit-details-marker {
 	display: inline-flex;
 	align-items: center;
 	gap: .3em;
-	padding-block: 0;
-	padding-inline: .3em .5em;
-	border: 1px solid var(--z-color-border);
-	border-radius: 1em;
 	font-size: .875em;
 	text-decoration: none;
 }
