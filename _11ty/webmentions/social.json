@@ -7963,6 +7963,92 @@
 			"wm-property": "repost-of"
 		}
 	],
+	"https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v": [
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Zach Leatherman",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:xpchjovbk6sxl3bv74z7cs54/bafkreie4yypxcxrte6shppdo6glzt7gtmueprazp3xndeksuw2uid2ecfm",
+				"url": "https://bsky.app/profile/zachleat.com"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v",
+			"published": "2026-12-10T23:04:42.940Z",
+			"wm-received": "2026-12-10T23:04:42.940Z",
+			"wm-id": "d7219c0fcc67",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v",
+			"wm-target": "https://www.zachleat.com/twitter/1539332322549538816/",
+			"wm-property": "syndication",
+			"content": {
+				"text": "anyway this is originally from 2022 www.zachleat.com/twitter/1539..."
+			},
+			"syndication-reply": true
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Shiv J.M.",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:atud5r63xhkmbamie4ksifsv/bafkreidpaxs3p4z7da6lzkvdoq5niyfpgi4z5tw4xys54nsvvds2yklyei",
+				"url": "https://bsky.app/profile/shivjm.in"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v#liked_by_did:plc:atud5r63xhkmbamie4ksifsv",
+			"published": null,
+			"wm-received": "2026-12-11T21:56:38.634Z",
+			"wm-id": "96140cc5b5e5",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v#liked_by_did:plc:atud5r63xhkmbamie4ksifsv",
+			"wm-target": "https://www.zachleat.com/twitter/1539332322549538816/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Carl Malmgren",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:oaba3k7fxj5hmtrnigtjv432/bafkreidwo6udktbxxhkb7ltuexcasw5foshu4grba5anm2uhjbyhps6o4i",
+				"url": "https://bsky.app/profile/malm.garden"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v#liked_by_did:plc:oaba3k7fxj5hmtrnigtjv432",
+			"published": null,
+			"wm-received": "2026-12-11T13:18:01.743Z",
+			"wm-id": "dfea14df0f39",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v#liked_by_did:plc:oaba3k7fxj5hmtrnigtjv432",
+			"wm-target": "https://www.zachleat.com/twitter/1539332322549538816/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Sergio",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:kgrbnhf2bdyk2nbwf44xcxpc/bafkreibermu5o6cwinqkwavjne2lh7w2gunbzcugsefvfyd2mnranrf23m",
+				"url": "https://bsky.app/profile/sergio1984.bsky.social"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v#liked_by_did:plc:kgrbnhf2bdyk2nbwf44xcxpc",
+			"published": null,
+			"wm-received": "2026-12-11T03:15:58.914Z",
+			"wm-id": "7ec8f4105c49",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v#liked_by_did:plc:kgrbnhf2bdyk2nbwf44xcxpc",
+			"wm-target": "https://www.zachleat.com/twitter/1539332322549538816/",
+			"wm-property": "like-of"
+		},
+		{
+			"type": "entry",
+			"author": {
+				"type": "card",
+				"name": "Michael Bishop",
+				"photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ulxk572dnu5v56yssqyupulk/bafkreihhophmss3nylwemptob3iei5w2u3hc34v6jdzjh2exvkallh6egu",
+				"url": "https://bsky.app/profile/michaelbishop.me"
+			},
+			"url": "https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v#liked_by_did:plc:ulxk572dnu5v56yssqyupulk",
+			"published": null,
+			"wm-received": "2026-12-11T00:10:27.809Z",
+			"wm-id": "3471301a2a89",
+			"wm-source": "https://bsky.app/profile/zachleat.com/post/3n4dygx7uns2v#liked_by_did:plc:ulxk572dnu5v56yssqyupulk",
+			"wm-target": "https://www.zachleat.com/twitter/1539332322549538816/",
+			"wm-property": "like-of"
+		}
+	],
 	"https://fediverse.zachleat.com/@zachleat/113940226446630648": [
 		{
 			"type": "entry",
