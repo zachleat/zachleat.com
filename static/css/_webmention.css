@@ -146,6 +146,10 @@
 .activity-channels__count--replies {
 	color: var(--z-color-badge-reply-text);
 }
+/* Color instead of a grayscale filter so the del line stays red */
+.activity-channels__count:has(del) {
+	color: var(--z-color-text-secondary);
+}
 .rail-activity-count {
 	display: inline-flex;
 	align-items: center;
