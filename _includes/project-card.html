@@ -163,6 +163,8 @@ different signal npm downloads can’t see, gated at its own, much smaller scale
 {%- endif %}
 {%- endcapture %}
 
+{%- capture provenanceBadge %}<span class="provenance" title="Published with npm provenance">{% icon "fas:shield-halved" %}<span class="sr-only">Published with npm provenance</span></span>{% endcapture %}
+
 {%- capture versionsFragment %}
 {%- if project.firstPublish -%}
 	<div class="age">
@@ -183,7 +185,7 @@ different signal npm downloads can’t see, gated at its own, much smaller scale
 {% if not project.isArchived %}
 	{% if project.lastStablePublishVersion %}
 	<div class="m-2 version">
-		<div class="nowrap">{{ project.lastStablePublishVersion }}</div>
+		<div class="nowrap">{{ project.lastStablePublishVersion }}{% if project.stableProvenance %} {{ provenanceBadge }}{% endif %}</div>
 		{% if project.lastStablePublishVersion %}
 		<small>
 			<time-difference live><em><time datetime="{{ project.lastStablePublish }}" title="{{ project.lastStablePublish }}">{{ project.lastStablePublish | readableDateFromISO: readableDateFormat }}</time></em></time-difference>
@@ -194,7 +196,7 @@ different signal npm downloads can’t see, gated at its own, much smaller scale
 	{% endif %}
 	{% if project.prerelease and cardAsRow %}
 		<div class="m-2 version">
-			<div class="nowrap version-prerelease"><em>{{ project.prereleaseVersion }}</em></div>
+			<div class="nowrap version-prerelease"><em>{{ project.prereleaseVersion }}</em>{% if project.prereleaseProvenance %} {{ provenanceBadge }}{% endif %}</div>
 			{%- comment %} lastPublish only dates the prerelease when the prerelease is the newest publish {% endcomment %}
 			{% if project.lastPublishVersion == project.prereleaseVersion %}
 			<small>

@@ -2088,6 +2088,9 @@ a[href].tag-inline:not(.tag-borderless),
 		}
 	}
 }
+.provenance {
+	color: green;
+}
 .z-icon:has([href="#far-fa-circle-check"]) {
 	margin-inline-start: .25em;
 	color: green;
