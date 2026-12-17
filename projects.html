@@ -545,7 +545,8 @@ below shows whichever one matches the column's `aria-sort` {% endcomment -%}
 				</div>
 			</th>
 			<th>
-				<small>{{ totals.publishes | renderNumber }} version{% if totals.publishes != 1 %}s{% endif %}</small>
+				<small>{{ totals.publishes | renderNumber }} version{% if totals.publishes != 1 %}s{% endif %}</small><br>
+				<small class="nowrap" title="Packages with npm provenance on their latest stable release or prerelease">{{ totals.provenance | renderNumber }} of {{ totals.packages | renderNumber }} <span class="provenance">{% icon "fas:shield-halved" %}<span class="sr-only">published with npm provenance</span></span></small>
 			</th>
 			<th class="numeric">
 				<div>

@@ -80,6 +80,7 @@ function getTotals(report, cdnHitsTotalByPackage) {
 		packages: 0,
 		activeProjects: 0,
 		activePackages: 0,
+		provenance: 0,
 	};
 
 	let earliestDownloads;
@@ -106,6 +107,7 @@ function getTotals(report, cdnHitsTotalByPackage) {
 		if(pkg.publishCount > 0) {
 			totalCounts.packages++;
 			totalCounts.activePackages += pkg.npmDeprecated ? 0 : 1;
+			totalCounts.provenance += pkg.stableProvenance || pkg.prereleaseProvenance ? 1 : 0;
 		}
 
 		// Workspace counts would duplicate if we didn’t check
