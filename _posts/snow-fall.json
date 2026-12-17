@@ -1533,6 +1533,38 @@
 			"source": "https://brid.gy/comment/mastodon/@zachleat@fediverse.zachleat.com/117724485020895754/117724629176983572",
 			"target": "https://www.zachleat.com/web/snow-fall/",
 			"via": "webmention"
+		},
+		{
+			"id": 2065909,
+			"parentId": 0,
+			"url": "https://mastodon.scot/@se_davidobrien/117802033275650461",
+			"author": {
+				"name": "David O'Brien",
+				"url": "https://mastodon.scot/@se_davidobrien",
+				"avatarUrl": "https://avatars.webmention.io/cdn.masto.host/6440d7501da4cb124ffe4b14a87b38f939b05c93b1e2e474d63d4633169bdebd.png"
+			},
+			"date": "2026-12-17T14:06:16.000Z",
+			"content": "<p>Thanks once again to <span class=\"h-card\"><a href=\"https://fediverse.zachleat.com/@zachleat\" class=\"u-url\">@<span>zachleat</span></a></span> for &lt;snow-fall&gt;.</p><p><a href=\"https://www.zachleat.com/web/snow-fall/\"><span>https://www.</span><span>zachleat.com/web/snow-fall/</span><span></span></a></p>\n  <a href=\"https://www.zachleat.com/web/snow-fall/\">snow-fall Web Component—zachleat.com</a>",
+			"type": "reply",
+			"source": "https://brid.gy/comment/mastodon/@zachleat@fediverse.zachleat.com/117802033311337949/117802033311337949",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
+		},
+		{
+			"id": 2065912,
+			"parentId": 0,
+			"url": "https://mastodon.social/@pablolarah/117802309478012587",
+			"author": {
+				"name": "pablolarah",
+				"url": "https://mastodon.social/@pablolarah",
+				"avatarUrl": "https://avatars.webmention.io/cdn.masto.host/bc537791cff9614f639004268a7a95c9103b010ba97672c6dbc39143e9a108c8.png"
+			},
+			"date": "2026-12-17T15:16:31.000Z",
+			"content": "<p>❄️ &lt;snow-fall&gt; Web Component<br />by Zach Leatherman <br />@zachleat.com <span class=\"h-card\"><a href=\"https://fediverse.zachleat.com/@zachleat\" class=\"u-url\">@<span>zachleat</span></a></span> <br /><a href=\"https://mastodon.social/tags/webdev\">#<span>webdev</span></a> <a href=\"https://mastodon.social/tags/js\">#<span>js</span></a><br /><a href=\"https://www.zachleat.com/web/snow-fall/\"><span>https://www.</span><span>zachleat.com/web/snow-fall/</span><span></span></a></p>\n  <a class=\"p-category\" href=\"https://fediverse.zachleat.com/tags/js\">js</a>\n<a class=\"p-category\" href=\"https://fediverse.zachleat.com/tags/webdev\">webdev</a>\n  <a class=\"u-mention\" href=\"https://www.zachleat.com/web/snow-fall/\"></a>",
+			"type": "mention",
+			"source": "https://brid.gy/post/mastodon/@zachleat@fediverse.zachleat.com/117802312020761101",
+			"target": "https://www.zachleat.com/web/snow-fall/",
+			"via": "webmention"
 		}
 	],
 	"likes": [
