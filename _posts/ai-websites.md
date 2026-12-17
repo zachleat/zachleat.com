@@ -17,7 +17,7 @@ posterImage:
 </style>
 Millions of _Large-Language-Model_-generated words have been spilled on craftsmanship in this **gilded-age of software development**. We now have agents to plan how code will be written, agents to write code, agents to review code, agents to orchestrate and dispatch tasks to other more (or less) capable subagents (these heavily subsidized tokens aren’t going to pay for themselves).
 
-<iframe class="iframe--card" src="https://www.speedlify.dev/site/x-ai/filmstrip/" title="x.ai filmstrip" width="100%" height="360" style="border: 0" loading="lazy"></iframe>
+<iframe class="iframe--card" src="https://www.speedlify.dev/site/www-anthropic-com/filmstrip/" title="anthropic.com filmstrip" width="100%" height="360" style="border: 0" loading="lazy"></iframe>
 
 I’ve been in this game long enough to recognize tooling improvements from software companies at the bleeding edge of technique and application and it usually goes something like this: “If we make it easier for developers to create software, they will have more bandwidth to produce higher quality software!”
 
