@@ -381,7 +381,7 @@ modules:
 	</thead>
 	<tbody>
 		<tr>
-			<th scope="row">{% icon "fas:bug" %}{% icon "fab:github" %}Issues</th>
+			<th scope="row">{% icon "far:circle-dot" %}{% icon "fab:github" %}Issues</th>
 			<td class="numeric open-count">{% if openIssuesAggregate.counts.size > 1 %}{% capture totalsSparkLabel %}Monthly open issues{% endcapture %}{% include "tiny-trend.html", counts: openIssuesAggregate.counts, range: openIssuesAggregate.labels, label: totalsSparkLabel, imgClass: "totals-spark" %}{% else %}{{ totals.issues.open | renderNumber }}{% endif %}</td>
 			<td class="numeric">{{ totals.issues.closed | renderNumber }}</td>
 		</tr>
@@ -555,14 +555,14 @@ below shows whichever one matches the column's `aria-sort` {% endcomment -%}
 			</th>
 			<th class="numeric">
 				<div>
-					{% icon "fas:bug" %}{{ totals.issues.open | renderNumber }}<br>
-					<small>{{ totals.issues.closed | renderNumber }}{% icon "far:circle-check" %}</small>
+					{% icon "far:circle-dot" %}{{ totals.issues.open | renderNumber }}<br>
+					<hr class="count-divider">{% icon "far:circle-check" %}{{ totals.issues.closed | renderNumber }}
 				</div>
 			</th>
 			<th class="numeric">
 				<div>
 					{% icon "fas:code-merge" %}{{ totals.prs.open | renderNumber }}<br>
-					<small>{{ totals.prs.closed | renderNumber }}{% icon "far:circle-check" %}</small>
+					<hr class="count-divider">{% icon "far:circle-check" %}{{ totals.prs.closed | renderNumber }}
 				</div>
 			</th>
 		</tr>

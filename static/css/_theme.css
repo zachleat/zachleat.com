@@ -2092,13 +2092,20 @@ a[href].tag-inline:not(.tag-borderless),
 	color: green;
 }
 .z-icon:has([href="#far-fa-circle-check"]) {
-	margin-inline-start: .25em;
 	color: green;
 	font-size: 0.875em;
 }
-/* trailing a count, the check has no text after it to space from */
-.z-icon:has([href="#far-fa-circle-check"]):last-child {
-	margin-inline-end: 0;
+.z-icon:has([href="#fas-fa-lightbulb"]) {
+	color: #e0c25c;
+}
+.count-divider {
+	width: 2em;
+	/* the line below has more space above its digits than the line above has below them */
+	margin-block: .35em .15em;
+	margin-inline: auto 0;
+	border: 0;
+	border-block-start: 1px solid currentColor;
+	opacity: .3;
 }
 .archived .z-icon:has([href="#far-fa-circle-check"]) {
 	color: #777;

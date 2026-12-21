@@ -215,8 +215,8 @@ different signal npm downloads can’t see, gated at its own, much smaller scale
 	{%- if project.prerelease and cardAsRow and project.prereleaseVulnerabilities != null %}
 	<small class="version-prerelease">{% if project.prereleaseVulnerabilities > 0 %}{% icon "fas:lock-open" %}{% endif %}Prerelease: {{ project.prereleaseVulnerabilities }}</small><br>
 	{%- endif %}
-	<small>{{ project.transitiveDependencies }} dep{% if project.transitiveDependencies != 1 %}s{% endif %}</small>
-	{%- if cardAsRow and project.lastPublish and project.packageName and not project.npmDeprecated %}<br><a href="https://socket.dev/npm/package/{{ project.packageName }}" class="audit-socket"><small>{% indieAvatar "https://socket.dev/" "z-avatar" %}Socket</small></a>{% endif %}
+	{%- if project.transitiveDependencies != null %}<small>{{ project.transitiveDependencies }} dep{% if project.transitiveDependencies != 1 %}s{% endif %}</small><br>{% endif %}
+	{%- if cardAsRow and project.lastPublish and project.packageName and not project.npmDeprecated %}<a href="https://socket.dev/npm/package/{{ project.packageName }}" class="audit-socket"><small>{% indieAvatar "https://socket.dev/" "z-avatar" %}Socket</small></a>{% endif %}
 {% else %}
 -
 {% endif %}
@@ -226,14 +226,17 @@ different signal npm downloads can’t see, gated at its own, much smaller scale
 {%- assign uncountedClass = "" %}
 {%- if project.isArchived or project.npmDeprecated %}{% assign uncountedClass = " is-uncounted" %}{% endif %}
 
+{%- assign openFeatureIssues = project.openFeatureIssues | default: 0 %}
+{%- assign openGeneralIssues = project.openIssues | default: 0 | minus: openFeatureIssues %}
 {%- capture issuesFragment %}
-<small>{% icon "fas:bug" %}</small>{{ project.openIssues }}<br>
-{%- if project.closedIssues > 0 %}<small>{{ project.closedIssues | renderNumber: "0a" }}{% icon "far:circle-check" %}</small>{% endif %}
+{% if openGeneralIssues > 0 or openFeatureIssues > 0 %}<small>{% icon "far:circle-dot" %}</small>{% endif %}{{ openGeneralIssues }}<br>
+{%- if project.openFeatureIssues > 0 %}<small title="Open feature requests">{% icon "fas:lightbulb" %}</small>{{ openFeatureIssues }}<br>{% endif %}
+{%- if project.closedIssues > 0 %}<hr class="count-divider"><small>{% icon "far:circle-check" %}</small>{{ project.closedIssues | renderNumber: "0a" }}{% endif %}
 {%- endcapture %}
 
 {%- capture prsFragment %}
 <small>{% icon "fas:code-merge" %}</small>{{ project.openPRs }}<br>
-{%- if project.mergedPRs > 0 %}<small>{{ project.mergedPRs | renderNumber: "0a" }}{% icon "far:circle-check" %}</small>{% endif %}
+{%- if project.mergedPRs > 0 %}<hr class="count-divider"><small>{% icon "far:circle-check" %}</small>{{ project.mergedPRs | renderNumber: "0a" }}{% endif %}
 {%- endcapture %}
 
 {%- comment %} sort keys for table-sortable, which reads `data-sort-value` off the cell it finds by
@@ -252,7 +255,7 @@ never shipped, falling back to the repo's creation date when GitHub reports no p
 {%- comment %} open reports first, then dependency count as the tiebreaker; rows showing a dash sort below zero {% endcomment -%}
 {%- if project.openVulnerabilities != null and not project.isArchived %}{% assign sortAudit = project.openVulnerabilities | times: 1000000 | plus: project.transitiveDependencies %}{% else %}{% assign sortAudit = -1 %}{% endif %}
 {%- comment %} open count first, then closed or merged count as the tiebreaker {% endcomment -%}
-{%- assign sortIssues = project.closedIssues | default: 0 %}{% assign sortIssues = project.openIssues | default: 0 | times: 1000000 | plus: sortIssues %}
+{%- assign sortIssues = project.closedIssues | default: 0 %}{% assign sortIssues = project.openIssues | default: 0 | minus: openFeatureIssues | times: 1000000 | plus: sortIssues %}
 {%- assign sortPRs = project.mergedPRs | default: 0 %}{% assign sortPRs = project.openPRs | default: 0 | times: 1000000 | plus: sortPRs %}
 
 {%- if cardAsRow %}
