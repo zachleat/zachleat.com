@@ -226,11 +226,12 @@ different signal npm downloads can’t see, gated at its own, much smaller scale
 {%- assign uncountedClass = "" %}
 {%- if project.isArchived or project.npmDeprecated %}{% assign uncountedClass = " is-uncounted" %}{% endif %}
 
-{%- assign openFeatureIssues = project.openFeatureIssues | default: 0 %}
-{%- assign openGeneralIssues = project.openIssues | default: 0 | minus: openFeatureIssues %}
 {%- capture issuesFragment %}
-{% if openGeneralIssues > 0 or openFeatureIssues > 0 %}<small>{% icon "far:circle-dot" %}</small>{% endif %}{{ openGeneralIssues }}<br>
-{%- if project.openFeatureIssues > 0 %}<small title="Open feature requests">{% icon "fas:lightbulb" %}</small>{{ openFeatureIssues }}<br>{% endif %}
+<small>{% icon "far:circle-dot" %}</small>{{ project.openIssues | default: 0 }}<br>
+{%- if project.openBugIssues > 0 or project.openFeatureIssues > 0 %}<small class="issue-types">
+{%- if project.openBugIssues > 0 %} <span title="Open bugs">{% icon "fas:bug" %}{{ project.openBugIssues }}</span>{% endif %}
+{%- if project.openFeatureIssues > 0 %} <span title="Open feature requests">{% icon "fas:lightbulb" %}{{ project.openFeatureIssues }}</span>{% endif -%}
+</small><br>{% endif %}
 {%- if project.closedIssues > 0 %}<hr class="count-divider"><small>{% icon "far:circle-check" %}</small>{{ project.closedIssues | renderNumber: "0a" }}{% endif %}
 {%- endcapture %}
 
@@ -255,7 +256,7 @@ never shipped, falling back to the repo's creation date when GitHub reports no p
 {%- comment %} open reports first, then dependency count as the tiebreaker; rows showing a dash sort below zero {% endcomment -%}
 {%- if project.openVulnerabilities != null and not project.isArchived %}{% assign sortAudit = project.openVulnerabilities | times: 1000000 | plus: project.transitiveDependencies %}{% else %}{% assign sortAudit = -1 %}{% endif %}
 {%- comment %} open count first, then closed or merged count as the tiebreaker {% endcomment -%}
-{%- assign sortIssues = project.closedIssues | default: 0 %}{% assign sortIssues = project.openIssues | default: 0 | minus: openFeatureIssues | times: 1000000 | plus: sortIssues %}
+{%- assign sortIssues = project.closedIssues | default: 0 %}{% assign sortIssues = project.openIssues | default: 0 | times: 1000000 | plus: sortIssues %}
 {%- assign sortPRs = project.mergedPRs | default: 0 %}{% assign sortPRs = project.openPRs | default: 0 | times: 1000000 | plus: sortPRs %}
 
 {%- if cardAsRow %}

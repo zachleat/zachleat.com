@@ -123,7 +123,7 @@ function getTotals(report, cdnHitsTotalByPackage) {
 
 		if(!pkg.isArchived && !pkg.npmDeprecated) {
 			totalCounts.prs.open += pkg.openPRs || 0;
-			totalCounts.issues.open += (pkg.openIssues || 0) - (pkg.openFeatureIssues || 0);
+			totalCounts.issues.open += pkg.openIssues || 0;
 		}
 	}
 

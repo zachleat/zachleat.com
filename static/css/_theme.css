@@ -2098,6 +2098,13 @@ a[href].tag-inline:not(.tag-borderless),
 .z-icon:has([href="#fas-fa-lightbulb"]) {
 	color: #e0c25c;
 }
+.z-icon:has([href="#fas-fa-bug"]) {
+	color: #e0609a;
+}
+.issue-types {
+	font-size: .75em;
+	white-space: nowrap;
+}
 .count-divider {
 	width: 2em;
 	/* the line below has more space above its digits than the line above has below them */
