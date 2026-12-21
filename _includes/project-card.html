@@ -271,8 +271,8 @@ column after it out of alignment {% endcomment -%}
 <td class="numeric popularity" data-sort-value="{{ sortPopularity }}">{% if hasPopularity %}{{ popularityFragment }}{% endif %}</td>
 <td data-sort-value="{{ sortVersions }}">{{ versionsFragment }}</td>
 <td class="numeric" data-sort-value="{{ sortAudit }}">{{ auditFragment }}</td>
-<td class="numeric{% if project.workspacePath %} is-workspace{% endif %}{{ uncountedClass }}" data-sort-value="{{ sortIssues }}">{{ issuesFragment }}</td>
-<td class="numeric{% if project.workspacePath %} is-workspace{% endif %}{{ uncountedClass }}" data-sort-value="{{ sortPRs }}">{{ prsFragment }}</td>
+<td class="numeric{% if project.workspacePath %} is-workspace{% endif %}{{ uncountedClass }}" data-sort-value="{{ sortIssues }}">{% if project.workspacePath %}<small><em>Shared</em></small><br>{% endif %}{{ issuesFragment }}</td>
+<td class="numeric{% if project.workspacePath %} is-workspace{% endif %}{{ uncountedClass }}" data-sort-value="{{ sortPRs }}">{% if project.workspacePath %}<small><em>Shared</em></small><br>{% endif %}{{ prsFragment }}</td>
 {%- else %}
 {%- capture projectRowKey %}{{ project.nameWithOwner }}|{{ project.packageName }}{% endcapture %}
 {%- assign projectRowId = reportData.rowIdByPackage[ projectRowKey ] %}
