@@ -152,22 +152,22 @@ ba_kickstarter_url: https://www.kickstarter.com/projects/fontawesome/build-aweso
 </div>
 
 {% comment %} if you remove this, re-enable in _posts/snow-fall.md {% endcomment %}
-{% comment %} <is-land on:media="(prefers-reduced-motion: no-preference)">
+<is-land on:media="(prefers-reduced-motion: no-preference)">
 	<template data-island="once">
 		<script type="module" src="/static/snow-fall.js"></script>
 	</template>
 	<snow-fall></snow-fall>
-</is-land> {% endcomment %}
+</is-land>
 
 {% comment %} if you remove this, re-enable in _posts/icon-fall.md {% endcomment %}
-<is-land on:media="(prefers-reduced-motion: no-preference)">
+{% comment %} <is-land on:media="(prefers-reduced-motion: no-preference)">
 	<template data-island="once">
 		<script type="module" src="/static/icon-fall.js"></script>
 	</template>
 	<icon-fall count="10" style="z-index: 100">
 		{% icon "fas:snowflake" %}
 	</icon-fall>
-</is-land>
+</is-land>{% endcomment %}
 
 <div class="hamburger">
 	<is-land on:idle on:visible on:media="(prefers-reduced-motion: no-preference) and (min-width: 61.1875em)" import="/static/infinity-burger.js">
