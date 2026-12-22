@@ -178,6 +178,12 @@ modules:
 .active-totals br + small {
 	font-size: .75em;
 }
+.active-totals .open-count {
+	white-space: nowrap;
+}
+.active-totals .issue-types {
+	margin-inline-end: .75em;
+}
 .active-totals th[scope="row"] {
 	text-align: start;
 	font-weight: inherit;
@@ -382,7 +388,7 @@ modules:
 	<tbody>
 		<tr>
 			<th scope="row">{% icon "far:circle-dot" %}{% icon "fab:github" %}Issues</th>
-			<td class="numeric open-count">{% if openIssuesAggregate.counts.size > 1 %}{% capture totalsSparkLabel %}Monthly open issues{% endcapture %}{% include "tiny-trend.html", counts: openIssuesAggregate.counts, range: openIssuesAggregate.labels, label: totalsSparkLabel, imgClass: "totals-spark" %}{% else %}{{ totals.issues.open | renderNumber }}{% endif %}{% if totals.issues.openFeatures > 0 %}<br><small title="Open feature requests">{% icon "fas:lightbulb" %}{{ totals.issues.openFeatures | renderNumber }}</small>{% endif %}</td>
+			<td class="numeric open-count">{% if totals.issues.openFeatures > 0 or totals.issues.openBugs > 0 %}<small class="issue-types">{% if totals.issues.openFeatures > 0 %}<span title="Open feature requests">{% icon "fas:lightbulb" %}{{ totals.issues.openFeatures | renderNumber }}</span>{% endif %}{% if totals.issues.openBugs > 0 %} <span title="Open bugs">{% icon "fas:bug" %}{{ totals.issues.openBugs | renderNumber }}</span>{% endif %}</small> {% endif %}{% if openIssuesAggregate.counts.size > 1 %}{% capture totalsSparkLabel %}Monthly open issues{% endcapture %}{% include "tiny-trend.html", counts: openIssuesAggregate.counts, range: openIssuesAggregate.labels, label: totalsSparkLabel, imgClass: "totals-spark" %}{% else %}{{ totals.issues.open | renderNumber }}{% endif %}</td>
 			<td class="numeric">{{ totals.issues.closed | renderNumber }}</td>
 		</tr>
 		<tr>

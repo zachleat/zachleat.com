@@ -69,7 +69,7 @@ function getTotals(report, cdnHitsTotalByPackage) {
 		githubArchived: 0,
 		npmDeprecated: 0,
 		prs: { open: 0, closed: 0, merged: 0, },
-		issues: { open: 0, openFeatures: 0, closed: 0 },
+		issues: { open: 0, openFeatures: 0, openBugs: 0, closed: 0 },
 		stars: 0,
 		downloads: 0,
 		downloadsLastYear: 0,
@@ -127,6 +127,7 @@ function getTotals(report, cdnHitsTotalByPackage) {
 			totalCounts.prs.open += pkg.openPRs || 0;
 			totalCounts.issues.open += pkg.openIssues || 0;
 			totalCounts.issues.openFeatures += pkg.openFeatureIssues || 0;
+			totalCounts.issues.openBugs += pkg.openBugIssues || 0;
 		}
 	}
 
