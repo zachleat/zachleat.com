@@ -69,7 +69,7 @@ function getTotals(report, cdnHitsTotalByPackage) {
 		githubArchived: 0,
 		npmDeprecated: 0,
 		prs: { open: 0, closed: 0, merged: 0, },
-		issues: { open: 0, closed: 0 },
+		issues: { open: 0, openFeatures: 0, closed: 0 },
 		stars: 0,
 		downloads: 0,
 		downloadsLastYear: 0,
@@ -85,7 +85,9 @@ function getTotals(report, cdnHitsTotalByPackage) {
 
 	let earliestDownloads;
 	let reposSeen = new Set();
-	for(let pkg of report.projects) {
+	// Only a repo’s root package carries its issue and PR counts, so it has to be seen before its workspaces.
+	let rootsFirst = [...report.projects].sort((a, b) => Boolean(a.workspacePath) - Boolean(b.workspacePath));
+	for(let pkg of rootsFirst) {
 		totalCounts.githubArchived += pkg.isArchived ? 1 : 0;
 		totalCounts.npmDeprecated += pkg.npmDeprecated ? 1 : 0;
 		totalCounts.publishes += pkg.publishCount || 0;
@@ -124,6 +126,7 @@ function getTotals(report, cdnHitsTotalByPackage) {
 		if(!pkg.isArchived && !pkg.npmDeprecated) {
 			totalCounts.prs.open += pkg.openPRs || 0;
 			totalCounts.issues.open += pkg.openIssues || 0;
+			totalCounts.issues.openFeatures += pkg.openFeatureIssues || 0;
 		}
 	}
 
