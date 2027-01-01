@@ -344,7 +344,7 @@ modules:
 
 <h2 class="sr-only">Overview</h2>
 
-<h3><span class="health">Open Source Health <health-score score="{{ healthRating | divided_by: 100 }}">{{ healthRating | round }}</health-score></span></h3>
+<h3><span class="health">Open Source Health <health-score eleventy:id-ignore score="{{ healthRating | divided_by: 100 }}">{{ healthRating | round }}</health-score></span></h3>
 <p>{% if generatedAt %}<em>Last updated <time-difference live><time datetime="{{ generatedAt }}" title="{{ generatedAt }}">{{ generatedAt | readableDateFromISO: readableDateFormat }}</time></time-difference>.</em> {% endif %}Skip to <a href="?scope=pinned#projects">GitHub Pinned Projects</a> or read the <a href="/web/?category=project">{% icon "fa:book" %}{{ collections.project | size }} project blog posts</a>.</p>
 
 <ul>
