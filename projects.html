@@ -310,24 +310,6 @@ modules:
 		justify-self: end;
 		transform: translate(50%, calc(-1 * var(--label-shift))) rotate(-90deg);
 	}
-	@media (max-width: 37.4375em) { /* 599px /16 */
-		/* too narrow for 20 columns—stop the axis at 40%, just above the highest score */
-		> li:nth-child(n+18) {
-			display: none;
-		}
-		.bucket-label--end {
-			display: none;
-		}
-		> li:nth-child(17)::after {
-			content: "40%";
-			align-self: center;
-			justify-self: end;
-			transform: translate(50%, calc(-1 * var(--label-shift))) rotate(-90deg);
-			white-space: nowrap;
-			color: var(--z-color-text-secondary);
-			font-size: var(--label-font-size);
-		}
-	}
 }
 
 /* Both bar charts' colors were tuned against a white page background and read as neon
@@ -431,7 +413,7 @@ modules:
 			<span class="bucket-count">{{ bucket.count }}</span>
 			<span class="bucket-bar" title="{{ bucket.count }} project{% if bucket.count != 1 %}s{% endif %} at {% if bucket.isZero %}exactly 0%{% else %}{% if bucket.start == 0 %}&gt;{% endif %}{{ bucket.start }}–{{ bucket.end }}%{% endif %} Neglect"></span>
 		</span>
-		{%- if bucket.showLabel %}<span class="bucket-label">{{ bucket.start }}%</span>{% endif %}
+		<span class="bucket-label">{{ bucket.start }}%</span>
 		{%- if forloop.last %}<span class="bucket-label bucket-label--end">{{ bucket.end }}%</span>{% endif %}
 	</li>
 {%- endfor %}

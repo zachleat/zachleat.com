@@ -176,9 +176,8 @@ function getReleasesByYear({ start, counts }) {
 
 // Distribution of Neglect scores across the projects that still show one (archived projects are
 // excluded—the table leaves their Neglect cell blank).
-const NEGLECT_BUCKET_SIZE = 2.5;
-const NEGLECT_LABEL_INTERVAL = 5;
-const NEGLECT_MAX = 50;
+const NEGLECT_BUCKET_SIZE = 10;
+const NEGLECT_MAX = 100;
 
 function getNeglectDistribution(projects) {
 	let scored = projects.filter(pkg => !pkg.isArchived && typeof pkg.score === "number");
@@ -187,7 +186,7 @@ function getNeglectDistribution(projects) {
 	}
 
 	// A perfect score isn’t a range, so it sits in its own bucket ahead of the continuous axis
-	let buckets = [{ start: 0, end: 0, isZero: true, showLabel: true, count: 0 }];
+	let buckets = [{ start: 0, end: 0, isZero: true, count: 0 }];
 
 	// The axis always spans the full 0–100% range, however the scores actually cluster
 	for(let index = 0; index < NEGLECT_MAX / NEGLECT_BUCKET_SIZE; index++) {
@@ -197,10 +196,6 @@ function getNeglectDistribution(projects) {
 			start,
 			end: start + NEGLECT_BUCKET_SIZE,
 			isZero: false,
-			// Bars step every bucket, but the axis is only labeled every NEGLECT_LABEL_INTERVAL.
-			// 0% is labeled twice on purpose: once for the exact-zero bar, once where the
-			// continuous axis begins.
-			showLabel: start % NEGLECT_LABEL_INTERVAL === 0,
 			count: 0,
 		});
 	}
